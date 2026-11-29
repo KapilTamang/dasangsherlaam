@@ -31,9 +31,9 @@ interface SelectedPeriodProps {
 }
 
 const chartData = [
-  {device: "desktop", users: 45000, fill: "var(--color-desktop)" },
-  {device: "mobile", users: 65300, fill: "var(--color-mobile)" },
-  {device: "tablet", users: 23100, fill: "var(--color-tablet)" },
+  {device: "desktop", visitors: 45000, fill: "var(--color-desktop)" },
+  {device: "mobile", visitors: 65300, fill: "var(--color-mobile)" },
+  {device: "tablet", visitors: 23100, fill: "var(--color-tablet)" },
 ]
 
 var trending = 'negative'
@@ -41,8 +41,8 @@ var trending = 'negative'
 const trendingMargin = '4.5%'
 
 const chartConfig = {
-    users: {
-        label: "Users"
+    visitors: {
+        label: "Visitors"
     },
     desktop: {
         label: "Desktop",
@@ -59,8 +59,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
-  const totalUsers = React.useMemo(() => {
-    return chartData.reduce((acc, curr) => acc + curr.users, 0)
+  const totalVisitors = React.useMemo(() => {
+    return chartData.reduce((acc, curr) => acc + curr.visitors, 0)
   }, [])
 
   return (
@@ -84,7 +84,7 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                 />
                 <Pie
                 data={chartData}
-                dataKey="users"
+                dataKey="visitors"
                 nameKey="device"
                 labelLine={true}
                 label={({ payload, ...props }) => {
@@ -113,7 +113,7 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                         stroke="none"
                         fontSize={12}
                         formatter={(value) =>
-                        `${Math.round((Number(value)/totalUsers)*100)}%`
+                        `${Math.round((Number(value)/totalVisitors)*100)}%`
                         }
                     />
                     <Label
@@ -131,14 +131,14 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                                     y={viewBox.cy}
                                     className="fill-foreground text-3xl font-bold"
                                     >
-                                    {formatNumber(totalUsers)} 
+                                    {formatNumber(totalVisitors)} 
                                     </tspan>
                                     <tspan
                                     x={viewBox.cx}
                                     y={(viewBox.cy || 0) + 24}
                                     className="fill-muted-foreground"
                                     >
-                                    Users
+                                    Visitors
                                     </tspan>
                                 </text>
                                 )
