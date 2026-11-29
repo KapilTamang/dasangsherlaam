@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { TrendingUp } from "lucide-react"
+import { TrendingUp, TrendingDown } from "lucide-react"
 import { Label, LabelList, Pie, PieChart} from "recharts"
 
 import {
@@ -21,11 +21,24 @@ import {
 
 import { formatNumber } from "@/lib/utils"
 
+interface SelectedPeriodProps {
+    selectedPeriod : {
+        id: string,
+        title: string,
+        value: string,
+        duration: string
+    }
+}
+
 const chartData = [
   {device: "desktop", users: 45000, fill: "var(--color-desktop)" },
   {device: "mobile", users: 65300, fill: "var(--color-mobile)" },
   {device: "tablet", users: 23100, fill: "var(--color-tablet)" },
 ]
+
+var trending = 'negative'
+
+const trendingMargin = '4.5%'
 
 const chartConfig = {
     users: {
@@ -45,7 +58,7 @@ const chartConfig = {
     },
 } satisfies ChartConfig
 
-export function DeviceBreakdownChart() {
+export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
   const totalUsers = React.useMemo(() => {
     return chartData.reduce((acc, curr) => acc + curr.users, 0)
   }, [])
@@ -54,7 +67,7 @@ export function DeviceBreakdownChart() {
     <Card className="flex flex-col">
         <CardHeader className="items-center pb-0">
             <CardTitle>Device Breakdown</CardTitle>
-            <CardDescription>Overall Traffic distribution by device category</CardDescription>
+            <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
             <ChartContainer
@@ -137,12 +150,22 @@ export function DeviceBreakdownChart() {
             </ChartContainer>
         </CardContent>
         <CardFooter className="flex-col items-start gap-2 text-sm">
-            <div className="flex items-center gap-2 font-medium">
-            {/* comparision section */}
-               Conclusion here
+            <div className="font-medium text-muted-foreground capitalize">
+                Traffic distribution by device category for (last {selectedPeriod.duration})
             </div>
-            <div className="leading-none text-muted-foreground">
-            (Comparision here***)
+            <div className="flex gap-2 font-medium">
+                {
+                    trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
+                     :
+                    `Trending down by ${trendingMargin} this ${selectedPeriod.duration}`
+                }
+                {
+                    trending === 'positive' ?
+                    <TrendingUp className="w-4 h-4 text-green-700"/>
+                    :
+                    <TrendingDown className="w-4 h-4 text-red-700"/>
+                }
+
             </div>
         </CardFooter>
     </Card>
