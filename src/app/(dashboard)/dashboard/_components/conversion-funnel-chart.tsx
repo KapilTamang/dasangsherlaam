@@ -95,18 +95,18 @@ export function ConversionFunnelChart({selectedPeriod}: SelectedPeriodProps) {
 					content={<ChartTooltipContent 
                         indicator="line"
                         formatter={(value, name, item) => (
-                                <div className="flex w-full items-center gap-2">
+                                <div className="flex w-full flex-wrap items-stretch gap-2">
                                     <div
-                                        className="h-full w-1 shrink-0 rounded-[2px]"
+                                        className="w-1 shrink-0 rounded-xs"
                                         style={{ backgroundColor: item.payload.fill}}
                                     />
-                                    <div className="flex flex-1 flex-col items-start justify-between gap-0.5">
+                                    <div className="flex flex-1 flex-col justify-between leading-none gap-1.5">
                                         <span className="font-medium text-foreground capitalize">{item.payload.user}</span>
                                         <span className="flex w-full justify-between">  
                                             <span className="text-muted-foreground font-medium">
                                                total
                                             </span>
-                                             <span className="font-mono font-medium tabular-nums">
+                                             <span className="text-foreground font-mono font-medium tabular-nums">
                                                 {formatNumber(Number(item.payload.total))}
                                             </span>
                                         </span>
@@ -131,9 +131,9 @@ export function ConversionFunnelChart({selectedPeriod}: SelectedPeriodProps) {
 		<CardFooter className="flex-col items-start gap-2 text-sm">
 			<div className="flex gap-2 font-medium">
                 {
-                        trending === 'positive' ? `Conversion up by ${trendingMargin} this ${selectedPeriod.duration}`
+                        trending === 'positive' ? `Visitor conversion up by ${trendingMargin} this ${selectedPeriod.duration}`
                         :
-                        `Conversion downb by ${trendingMargin} this ${selectedPeriod.duration}`
+                        `Visitor conversion downb by ${trendingMargin} this ${selectedPeriod.duration}`
                     }
                     {
                         trending === 'positive' ?

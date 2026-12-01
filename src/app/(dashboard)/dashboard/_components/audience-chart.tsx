@@ -1,6 +1,6 @@
 "use client"
 
-import { TrendingUp } from "lucide-react"
+import { TrendingUp, TrendingDown } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts"
 
 import {
@@ -19,6 +19,9 @@ import {
 } from "@/components/ui/chart"
 
 import { formatNumber } from "@/lib/utils"
+
+var trending = 'negative'
+const trendingMargin = '1.2%'
 
 interface SelectedPeriodProps {
     selectedPeriod: {
@@ -65,7 +68,7 @@ export function AudienceChart({selectedPeriod} : SelectedPeriodProps) {
             layout="vertical"
             margin={{
                 left: 10,
-                right: 36
+                right: 40
             }}
           >
             <CartesianGrid horizontal={false} />
@@ -84,29 +87,58 @@ export function AudienceChart({selectedPeriod} : SelectedPeriodProps) {
             <ChartTooltip
               cursor={false}
               content={<ChartTooltipContent 
-                valueFormatter={(value) => `${value}%`}
-                indicator="line" 
+                    indicator="line"
+                    labelKey="visitor"
+                    formatter={(value, name, item) => (
+                        <div className="flex w-full flex-wrap items-stretch gap-2">
+                            <div
+                                className="w-1 shrink-0 rounded-xs"
+                                style={{ backgroundColor: item.payload.fill}}
+                            />
+                            <div className="flex flex-1 flex-col justify-between leading-none gap-1.5">
+                                <span className="font-medium text-foreground capitalize">{item.payload.visitor} Visitors</span>
+                                <span className="flex w-full justify-between">  
+                                    <span className="text-muted-foreground font-medium">
+                                        total
+                                    </span>
+                                        <span className="text-foreground font-mono font-medium tabular-nums">
+                                        {formatNumber(Number(item.payload.total))}
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    )}
                 />}
             />
             <Bar dataKey="percentage" fill="var(--color-fill)" radius={4}>
               <LabelList
-                dataKey="total"
+                dataKey="percentage"
                 position="right"
                 offset={8}
                 className="fill-foreground"
                 fontSize={12}
-                formatter={(value) => formatNumber(Number(value))}
+                formatter={(value) => `${value}%`}
               />
             </Bar>
           </BarChart>
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium">
-          Returning vistors 25% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="leading-none text-muted-foreground">
-          Showinig visitors for the {selectedPeriod.title}
+        <div className="flex gap-2 font-medium">
+                {
+                        trending === 'positive' ? `Visitor trending up by ${trendingMargin} this ${selectedPeriod.duration}`
+                        :
+                        `Visitor trending down by ${trendingMargin} this ${selectedPeriod.duration}`
+                    }
+                    {
+                        trending === 'positive' ?
+                        <TrendingUp className="w-4 h-4 text-green-700"/>
+                        :
+                        <TrendingDown className="w-4 h-4 text-red-700"/>
+                    }
+            </div>
+        <div className="capitalize text-muted-foreground">
+            Visitor breakdown for the <span className="font-bold">(last {selectedPeriod.duration})</span>
         </div>
       </CardFooter>
     </Card>
