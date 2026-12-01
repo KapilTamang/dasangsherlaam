@@ -39,6 +39,9 @@ const chartData = [
   {page: "policy", averageTime: 104000, fill: 'var(--color-policy)'},
 ]
 
+const trendingPage = "Policy"
+const trendingMargin = "2.2"
+
 const chartConfig = {
   averageTime: {
       label: "Average Time"
@@ -76,54 +79,54 @@ const chartConfig = {
 export function AverageTimeOnPagesChart({selectedPeriod}: SelectedPeriodProps) {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Average Time On Pages</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-50 w-full">
-          <BarChart
-            accessibilityLayer
-            data={chartData}
-            margin={{
-              top: 20,
-            }}
-          >
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="page"
-              tick={{fill: 'var(--color-foreground)'}}
-              tickLine={false}
-              tickMargin={10}
-              axisLine={false}
-              tickFormatter={(value) => value.slice(0, 3)}
-            />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent
-                valueFormatter={(value) => formatAnalyticsTime(Number(value))}
-              />}
-            />
-            <Bar dataKey="averageTime" fill="fill" radius={8}>
-              <LabelList
-                position="top"
-                offset={12}
-                className="fill-foreground"
-                fontSize={12}
-                formatter={(value) => formatAnalyticsTime(Number(value))}
-              />
-            </Bar>
-          </BarChart>
-        </ChartContainer>
-      </CardContent>
-      <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="text-muted-foreground">
-          Showing average time spent on pages for the {selectedPeriod.title}
-        </div>
-      </CardFooter>
+        <CardHeader>
+            <CardTitle>Average Time On Pages</CardTitle>
+            <CardDescription>January - June 2024</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-50 w-full">
+                <BarChart
+                    accessibilityLayer
+                    data={chartData}
+                    margin={{
+                    top: 20,
+                    }}
+                >
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                    dataKey="page"
+                    tick={{fill: 'var(--color-foreground)'}}
+                    tickLine={false}
+                    tickMargin={10}
+                    axisLine={false}
+                    tickFormatter={(value) => value.slice(0, 3)}
+                    />
+                    <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent
+                        valueFormatter={(value) => formatAnalyticsTime(Number(value))}
+                    />}
+                    />
+                    <Bar dataKey="averageTime" fill="fill" radius={8}>
+                    <LabelList
+                        position="top"
+                        offset={12}
+                        className="fill-foreground"
+                        fontSize={12}
+                        formatter={(value) => formatAnalyticsTime(Number(value))}
+                    />
+                    </Bar>
+                </BarChart>
+            </ChartContainer>
+        </CardContent>
+        <CardFooter className="flex-col items-start gap-2 text-sm">
+            <div className="flex items-center gap-2 font-medium">
+                {trendingPage} page trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
+            </div>
+            <div className="capitalize text-muted-foreground">
+                Average time on pages breakdown for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+            </div>
+        </CardFooter>
     </Card>
   )
 }
