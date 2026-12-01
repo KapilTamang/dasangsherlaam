@@ -126,9 +126,9 @@ export function AudienceChart({selectedPeriod} : SelectedPeriodProps) {
       <CardFooter className="flex-col items-start gap-2 text-sm">
         <div className="flex gap-2 font-medium">
                 {
-                        trending === 'positive' ? `Visitor trending up by ${trendingMargin} this ${selectedPeriod.duration}`
+                        trending === 'positive' ? `Visitors trending up by ${trendingMargin} this ${selectedPeriod.duration}`
                         :
-                        `Visitor trending down by ${trendingMargin} this ${selectedPeriod.duration}`
+                        `Visitors trending down by ${trendingMargin} this ${selectedPeriod.duration}`
                     }
                     {
                         trending === 'positive' ?
