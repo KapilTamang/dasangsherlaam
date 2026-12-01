@@ -51,70 +51,70 @@ const chartConfig = {
 export function UserEngagement({selectedPeriod}: SelectedPeriodProps) {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>User Enagement vs Different Traffic Sources</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ChartContainer config={chartConfig} className="aspect-square w-full max-h-50">
-          <LineChart
-            accessibilityLayer
-            data={chartData}
-            margin={{
-              top: 20,
-              left: 16,
-              right: 16,
-            }}
-          >
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="source"
-              tickLine={false}
-              tick={{fill: 'var(--color-foreground)'}}
-              axisLine={false}
-              tickMargin={8}
-              tickFormatter={(value) => value.slice(0, 3)}
-            />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent 
-                indicator="line" 
-                valueFormatter={(value) => formatAnalyticsTime(Number(value))}
-              />}
-            />
-            <Line
-              dataKey="session"
-              type="linear"
-              stroke="var(--color-session)"
-              strokeWidth={2}
-              dot={{
-                fill: "var(--color-session)",
-              }}
-              activeDot={{
-                r: 6,
-              }}
-            >
-              <LabelList
-                position="top"
-                offset={12}
-                className="fill-foreground capitalize"
-                fontSize={12}
-                formatter={(value) => {
-                    return formatAnalyticsTime(Number(value))
-                }}
-              />
-            </Line> 
-          </LineChart>
-        </ChartContainer>
-      </CardContent>
-      <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex items-center gap-2 font-medium">
-            {trendingSource} trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
-        </div>
-        <div className="capitalize text-muted-foreground">
-            User engagement breakdown by traffic for the <span className="font-bold">(last {selectedPeriod.duration})</span>
-        </div>
-      </CardFooter>
+        <CardHeader>
+            <CardTitle>User Enagement vs Different Traffic Sources</CardTitle>
+            <CardDescription>January - June 2024</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <ChartContainer config={chartConfig} className="aspect-square w-full max-h-50">
+                <LineChart
+                    accessibilityLayer
+                    data={chartData}
+                    margin={{
+                    top: 20,
+                    left: 16,
+                    right: 16,
+                    }}
+                >
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                    dataKey="source"
+                    tickLine={false}
+                    tick={{fill: 'var(--color-foreground)'}}
+                    axisLine={false}
+                    tickMargin={8}
+                    tickFormatter={(value) => value.slice(0, 3)}
+                    />
+                    <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent 
+                        indicator="line" 
+                        valueFormatter={(value) => formatAnalyticsTime(Number(value))}
+                    />}
+                    />
+                    <Line
+                    dataKey="session"
+                    type="linear"
+                    stroke="var(--color-session)"
+                    strokeWidth={2}
+                    dot={{
+                        fill: "var(--color-session)",
+                    }}
+                    activeDot={{
+                        r: 6,
+                    }}
+                    >
+                        <LabelList
+                            position="top"
+                            offset={12}
+                            className="fill-foreground capitalize"
+                            fontSize={12}
+                            formatter={(value) => {
+                                return formatAnalyticsTime(Number(value))
+                            }}
+                        />
+                    </Line> 
+                </LineChart>
+            </ChartContainer>
+        </CardContent>
+        <CardFooter className="flex-col items-start gap-2 text-sm">
+            <div className="flex items-center gap-2 font-medium">
+                {trendingSource} trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
+            </div>
+            <div className="capitalize text-muted-foreground">
+                User engagement breakdown by traffic for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+            </div>
+        </CardFooter>
     </Card>
   )
 }
