@@ -64,22 +64,22 @@ export function KPICard({data}: KPICardProps) {
             </div>
         </CardContent>
         <CardFooter className="flex-col items-start gap-1.5 text-sm">
-            <div className="line-clamp-1 flex gap-2 font-medium">
+            <div className=" flex gap-2 font-medium">
                 {data.remarks}
                 {
                     data.performance === 'negative' ? 
                     (   
-                         <TrendingDown className="size-4"/>
+                         <TrendingDown className="size-4 text-red-700"/>
                     )
                     :(
                         <>
-                            <TrendingUp className="size-4"/>
+                            <TrendingUp className="size-4 text-green-700"/>
                         </>
                     )
                 }
             </div>
-             <div className="text-muted-foreground">
-                Based on weekly data.
+            <div className="text-muted-foreground capitalize">
+                Based on weekly data only.
             </div>
         </CardFooter>
     </Card>

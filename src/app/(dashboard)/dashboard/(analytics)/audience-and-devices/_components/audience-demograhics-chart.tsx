@@ -89,9 +89,6 @@ export function AudienceDemographicsChart({selectedPeriod} : SelectedPeriodProps
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="font-medium text-muted-foreground capitalize">
-            Audience breakdown by age group for (last {selectedPeriod.duration})
-        </div>
          <div className="flex gap-2 font-medium">
             {
                 trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
@@ -104,7 +101,9 @@ export function AudienceDemographicsChart({selectedPeriod} : SelectedPeriodProps
                 :
                 <TrendingDown className="w-4 h-4 text-red-700"/>
             }
-
+        </div>
+        <div className="font-medium text-muted-foreground capitalize">
+            Audience breakdown by age group for <span className="font-bold"> (last {selectedPeriod.duration})</span>
         </div>
       </CardFooter>
     </Card>

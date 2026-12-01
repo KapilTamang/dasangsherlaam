@@ -17,16 +17,19 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 
-import { TrendingUp} from "lucide-react"
+import { TrendingUp, TrendingDown} from "lucide-react"
 
 import { formatNumber } from "@/lib/utils"
 
 const chartData = [
 	{user: 'visitors', total: 700, percentage: 100, fill: 'var(--color-visitors)'},
 	{user: 'registrants', total: 320, percentage: 62, fill: 'var(--color-registrants)'},
-	{user: 'subscribers', total: 120, percentage: 12, fill: 'var(--color-subscribers)'},
-	{user: 'unconverted', total: 260, percentage: 26, fill: 'var(--color-unconverted)'},
+	{user: 'subscribers', total: 120, percentage: 18, fill: 'var(--color-subscribers)'},
+	{user: 'unconverted', total: 260, percentage: 20, fill: 'var(--color-unconverted)'},
 ]
+
+var trending = 'positive'
+const trendingMargin = '7.6%'
 
 const chartConfig = {
 	visitors: {
@@ -71,7 +74,7 @@ export function ConversionFunnelChart({selectedPeriod}: SelectedPeriodProps) {
 					layout="vertical"
 					margin={{
 					left: 30,
-					right: 30
+					right: 40
 					}}
 				>
 					<CartesianGrid horizontal={false} />
@@ -86,33 +89,61 @@ export function ConversionFunnelChart({selectedPeriod}: SelectedPeriodProps) {
 						chartConfig[value as keyof typeof chartConfig]?.label
 					}
 					/>
-					<XAxis dataKey="percentage" type="number" hide />
+					<XAxis dataKey="percentage" type="number" hide/>
 					<ChartTooltip
 					cursor={false}
 					content={<ChartTooltipContent 
-                        valueFormatter={(value) => `${value}%`}
-                        indicator="line" 
+                        indicator="line"
+                        formatter={(value, name, item) => (
+                                <div className="flex w-full items-center gap-2">
+                                    <div
+                                        className="h-full w-1 shrink-0 rounded-[2px]"
+                                        style={{ backgroundColor: item.payload.fill}}
+                                    />
+                                    <div className="flex flex-1 flex-col items-start justify-between gap-0.5">
+                                        <span className="font-medium text-foreground capitalize">{item.payload.user}</span>
+                                        <span className="flex w-full justify-between">  
+                                            <span className="text-muted-foreground font-medium">
+                                               total
+                                            </span>
+                                             <span className="font-mono font-medium tabular-nums">
+                                                {formatNumber(Number(item.payload.total))}
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
                         />}
 					/>
 					<Bar dataKey="percentage" fill="var(--color-fill)" radius={4}>
 						 <LabelList
-							dataKey="total"
+							dataKey="percentage"
 							position="right"
 							offset={8}
 							className="fill-foreground"
 							fontSize={12}
-                            formatter={(value) => formatNumber(Number(value))}
+                            formatter={(value) => `${value}%`}
 						/>
 					</Bar>
 				</BarChart>
 			</ChartContainer>
 		</CardContent>
 		<CardFooter className="flex-col items-start gap-2 text-sm">
-			<div className="flex gap-2 leading-none font-medium">
-				Conversion up by 5.2% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4" />
-			</div>
-			<div className="leading-none text-muted-foreground">
-				Converted visitors for the {selectedPeriod.title}
+			<div className="flex gap-2 font-medium">
+                {
+                        trending === 'positive' ? `Conversion up by ${trendingMargin} this ${selectedPeriod.duration}`
+                        :
+                        `Conversion downb by ${trendingMargin} this ${selectedPeriod.duration}`
+                    }
+                    {
+                        trending === 'positive' ?
+                        <TrendingUp className="w-4 h-4 text-green-700"/>
+                        :
+                        <TrendingDown className="w-4 h-4 text-red-700"/>
+                    }
+            </div>
+			<div className="capitalize text-muted-foreground">
+				Visitor conversion for the <span className="font-bold">(last {selectedPeriod.duration})</span>
 			</div>
 		</CardFooter>
     </Card>

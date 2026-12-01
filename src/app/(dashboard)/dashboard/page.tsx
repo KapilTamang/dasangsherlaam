@@ -24,7 +24,7 @@ export default function Dashboard() {
 	const KPICardsData = [
 		{
 			title: 53400,
-			description: 'Total Visitors',
+			description: 'Visitors',
 			badgeTitle: 12.5,
 			trending: 'positive',
 			remarks: 'Visitors trending up',
@@ -42,7 +42,7 @@ export default function Dashboard() {
 		},
 		{
 			title: 3200,
-			description: 'Regitered',
+			description: 'Registrants',
 			badgeTitle: 5.2,
 			trending: 'positive',
 			remarks: 'Decent increment on leads',
@@ -51,7 +51,7 @@ export default function Dashboard() {
 		},
 		{
 			title: 2600,
-			description: 'Subscribed',
+			description: 'Subscribers',
 			badgeTitle: 17,
 			trending: 'positive',
 			remarks: 'Strong user acquitision',

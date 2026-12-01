@@ -108,7 +108,7 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                 strokeWidth={1}
                 >
                     <LabelList
-                        dataKey="users"
+                        dataKey="visitors"
                         className="fill-card-featured-foreground"
                         stroke="none"
                         fontSize={12}
@@ -150,9 +150,6 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
             </ChartContainer>
         </CardContent>
         <CardFooter className="flex-col items-start gap-2 text-sm">
-            <div className="font-medium text-muted-foreground capitalize">
-                Traffic distribution by device category for (last {selectedPeriod.duration})
-            </div>
             <div className="flex gap-2 font-medium">
                 {
                     trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
@@ -165,7 +162,9 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                     :
                     <TrendingDown className="w-4 h-4 text-red-700"/>
                 }
-
+            </div>
+            <div className="font-medium text-muted-foreground capitalize">
+                Traffic distribution by device category for <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>

@@ -162,8 +162,9 @@ const [timeRange, setTimeRange] = React.useState("30")
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
           <CardTitle>Traffic And Audience Trend</CardTitle>
-          <CardDescription>
-            Showing visitor acquisition for the last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
+          <CardDescription className="capitalize">
+            Showing visitor acquisition for the 
+            <span className="font-bold"> (last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'})</span>
           </CardDescription>
         </div>
         <Select value={timeRange} onValueChange={setTimeRange}>

@@ -67,17 +67,17 @@ export function KPICard({ selectedPeriod, data }: KPICardProps) {
                 {
                     data.trending === 'negative' ? 
                     (   
-                         <TrendingDown className="size-4"/>
+                         <TrendingDown className="text-red-700 size-4"/>
                     )
                     :(
                         <>
-                            <TrendingUp className="size-4"/>
+                            <TrendingUp className="text-green-700 size-4"/>
                         </>
                     )
                 }
             </div>
-            <div className="text-muted-foreground">
-                Total {data.description} for the last {selectedPeriod.duration}
+            <div className="text-muted-foreground capitalize">
+                Total {data.description} for the <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>
