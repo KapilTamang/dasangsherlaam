@@ -108,13 +108,13 @@ export function AverageTimeOnPagesChart({selectedPeriod}: SelectedPeriodProps) {
                     />}
                     />
                     <Bar dataKey="averageTime" fill="fill" radius={8}>
-                    <LabelList
-                        position="top"
-                        offset={12}
-                        className="fill-foreground"
-                        fontSize={12}
-                        formatter={(value) => formatAnalyticsTime(Number(value))}
-                    />
+                        <LabelList
+                            position="top"
+                            offset={12}
+                            className="fill-foreground"
+                            fontSize={12}
+                            formatter={(value) => formatAnalyticsTime(Number(value))}
+                        />
                     </Bar>
                 </BarChart>
             </ChartContainer>

@@ -103,13 +103,13 @@ export function PageViewsByCategoriesChart({selectedPeriod}: SelectedPeriodProps
                     />}
                     />
                     <Bar dataKey="pageViews" fill="fill" radius={8}>
-                    <LabelList
-                        position="top"
-                        offset={12}
-                        className="fill-foreground"
-                        fontSize={12}
-                        formatter={(value) => formatNumber(Number(value))}
-                    />
+                        <LabelList
+                            position="top"
+                            offset={12}
+                            className="fill-foreground"
+                            fontSize={12}
+                            formatter={(value) => formatNumber(Number(value))}
+                        />
                     </Bar>
                 </BarChart>
             </ChartContainer>
