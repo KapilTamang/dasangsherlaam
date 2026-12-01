@@ -49,63 +49,63 @@ const chartConfig = {
 export function AudienceDemographicsChart({selectedPeriod} : SelectedPeriodProps) {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Audience Demographics</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ChartContainer config={chartConfig}>
-          <BarChart
-            accessibilityLayer
-            data={chartData}
-            margin={{
-              top: 20,
-            }}
-          >
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="ageGroup"
-              tickLine={false}
-              tickMargin={10}
-              axisLine={false}
-              tickFormatter={(value) => value.slice(0, 5)}
-            />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent indicator="line"
-                valueFormatter={(value) => `${value}%`}
-              />}
-            />
-            <Bar dataKey="users" fill="fill" radius={8}>
-              <LabelList
-                position="top"
-                offset={12}
-                className="fill-foreground"
-                fontSize={12}
-                formatter={(value) => `${value}%`}
-              />
-            </Bar>
-          </BarChart>
-        </ChartContainer>
-      </CardContent>
-      <CardFooter className="flex-col items-start gap-2 text-sm">
-         <div className="flex gap-2 font-medium">
-            {
-                trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
+        <CardHeader>
+            <CardTitle>Audience Demographics</CardTitle>
+            <CardDescription>January - June 2024</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <ChartContainer config={chartConfig}>
+                <BarChart
+                    accessibilityLayer
+                    data={chartData}
+                    margin={{
+                    top: 20,
+                    }}
+                >
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                    dataKey="ageGroup"
+                    tickLine={false}
+                    tickMargin={10}
+                    axisLine={false}
+                    tickFormatter={(value) => value.slice(0, 5)}
+                    />
+                    <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent indicator="line"
+                        valueFormatter={(value) => `${value}%`}
+                    />}
+                    />
+                    <Bar dataKey="users" fill="fill" radius={8}>
+                        <LabelList
+                            position="top"
+                            offset={12}
+                            className="fill-foreground"
+                            fontSize={12}
+                            formatter={(value) => `${value}%`}
+                        />
+                    </Bar>
+                </BarChart>
+            </ChartContainer>
+        </CardContent>
+        <CardFooter className="flex-col items-start gap-2 text-sm">
+            <div className="flex gap-2 font-medium">
+                {
+                    trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
+                        :
+                    `Trending down by ${trendingMargin} this ${selectedPeriod.duration}`
+                }
+                {
+                    trending === 'positive' ?
+                    <TrendingUp className="w-4 h-4 text-green-700"/>
                     :
-                `Trending down by ${trendingMargin} this ${selectedPeriod.duration}`
-            }
-            {
-                trending === 'positive' ?
-                <TrendingUp className="w-4 h-4 text-green-700"/>
-                :
-                <TrendingDown className="w-4 h-4 text-red-700"/>
-            }
-        </div>
-        <div className="font-medium text-muted-foreground capitalize">
-            Audience breakdown by age group for <span className="font-bold"> (last {selectedPeriod.duration})</span>
-        </div>
-      </CardFooter>
+                    <TrendingDown className="w-4 h-4 text-red-700"/>
+                }
+            </div>
+            <div className="font-medium text-muted-foreground capitalize">
+                Audience breakdown by age group for <span className="font-bold"> (last {selectedPeriod.duration})</span>
+            </div>
+        </CardFooter>
     </Card>
   )
 }
