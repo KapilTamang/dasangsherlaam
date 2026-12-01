@@ -111,9 +111,9 @@ export function INPChart() {
         <CardFooter className="flex-col items-start gap-2 text-sm">
             <div className="flex gap-2 font-medium">
                 {
-                    trending === 'positive' ? `INP performance trending up by ${trendingMargin} this week`
+                    trending === 'positive' ? `Trending up by ${trendingMargin} this week`
                         :
-                    `INP performance trending down by ${trendingMargin} this week`
+                    `Trending down by ${trendingMargin} this week`
                 }
                 {
                     trending === 'positive' ?

@@ -111,9 +111,9 @@ export function CLSChart() {
         <CardFooter className="flex-col items-start gap-2 text-sm">
             <div className="flex gap-2 font-medium">
                 {
-                    trending === 'positive' ? `CLS performance trending up by ${trendingMargin} this week`
+                    trending === 'positive' ? `Trending up by ${trendingMargin} this week`
                         :
-                    `CLS performance trending down by ${trendingMargin} this week`
+                    `Trending down by ${trendingMargin} this week`
                 }
                 {
                     trending === 'positive' ?
