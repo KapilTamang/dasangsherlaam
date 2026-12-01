@@ -1,6 +1,6 @@
 "use client"
 
-import { TrendingUp } from "lucide-react"
+import { TrendingUp, TrendingDown } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from "recharts"
 
 import {
@@ -38,6 +38,9 @@ const chartData = [
   {page: "about", pageViews: 214, fill: 'var(--color-about)'},
   {page: "policy", pageViews: 165, fill: 'var(--color-policy)'},
 ]
+
+const trendingPage = "Home"
+const trendingMargin = "7.5"
 
 const chartConfig = {
   pageViews: {
@@ -117,12 +120,12 @@ export function PageViewsByPagesChart({selectedPeriod}: SelectedPeriodProps) {
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="text-muted-foreground">
-          Showing total page views by pages for the {selectedPeriod.title}
-        </div>
+            <div className="flex items-center gap-2 font-medium">
+                {trendingPage} page trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
+            </div>
+            <div className="capitalize text-muted-foreground">
+                Page views by pages breakdown for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+            </div>
       </CardFooter>
     </Card>
   )
