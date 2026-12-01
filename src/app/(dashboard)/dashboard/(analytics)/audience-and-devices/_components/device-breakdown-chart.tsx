@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { TrendingUp, TrendingDown } from "lucide-react"
+import { TrendingUp} from "lucide-react"
 import { Label, LabelList, Pie, PieChart} from "recharts"
 
 import {
@@ -36,9 +36,8 @@ const chartData = [
   {device: "tablet", visitors: 23100, fill: "var(--color-tablet)" },
 ]
 
-var trending = 'negative'
-
-const trendingMargin = '4.5%'
+var trendingDevice= "Mobile"
+const trendingMargin = "49"
 
 const chartConfig = {
     visitors: {
@@ -150,18 +149,8 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
             </ChartContainer>
         </CardContent>
         <CardFooter className="flex-col items-start gap-2 text-sm">
-            <div className="flex gap-2 font-medium">
-                {
-                    trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
-                     :
-                    `Trending down by ${trendingMargin} this ${selectedPeriod.duration}`
-                }
-                {
-                    trending === 'positive' ?
-                    <TrendingUp className="w-4 h-4 text-green-700"/>
-                    :
-                    <TrendingDown className="w-4 h-4 text-red-700"/>
-                }
+            <div className="flex items-center gap-2 font-medium">
+                {trendingDevice} users trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
             </div>
             <div className="font-medium text-muted-foreground capitalize">
                 Traffic distribution by device category for <span className="font-bold">(last {selectedPeriod.duration})</span>

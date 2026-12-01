@@ -18,6 +18,8 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 
+import { formatNumber } from "@/lib/utils"
+
 interface SelectedPeriodProps {
     selectedPeriod : {
         id: string,
@@ -27,17 +29,16 @@ interface SelectedPeriodProps {
     }
 }
 
-var trending = 'positive'
-
-const trendingMargin = '6.5%'
+var trendingAgeGroup = '25-34'
+const trendingMargin = '30'
 
 const chartData = [
-  { ageGroup: "18-24", users: 17, fill: 'var(--chart-1)'},
-  { ageGroup: "25-34", users: 30, fill: 'var(--chart-2)'},
-  { ageGroup: "35-44", users: 15, fill: 'var(--chart-3)'},
-  { ageGroup: "45-54", users: 20, fill: 'var(--chart-4)'},
-  { ageGroup: "55-64", users: 10, fill: 'var(--chart-5)'},
-  { ageGroup: "65+", users: 8, fill: 'var(--chart-6)'},
+  { ageGroup: "18-24", users: 850, percentage: 17, fill: 'var(--chart-1)'},
+  { ageGroup: "25-34", users: 1500, percentage: 30, fill: 'var(--chart-2)'},
+  { ageGroup: "35-44", users: 750, percentage: 15, fill: 'var(--chart-3)'},
+  { ageGroup: "45-54", users: 1000, percentage: 20, fill: 'var(--chart-4)'},
+  { ageGroup: "55-64", users: 500, percentage: 10, fill: 'var(--chart-5)'},
+  { ageGroup: "65+", users: 400, percentage: 8, fill: 'var(--chart-6)'},
 ]
 
 const chartConfig = {
@@ -65,6 +66,7 @@ export function AudienceDemographicsChart({selectedPeriod} : SelectedPeriodProps
                     <CartesianGrid vertical={false} />
                     <XAxis
                     dataKey="ageGroup"
+                    tick={{fill: 'var(--color-foreground)'}}
                     tickLine={false}
                     tickMargin={10}
                     axisLine={false}
@@ -72,11 +74,30 @@ export function AudienceDemographicsChart({selectedPeriod} : SelectedPeriodProps
                     />
                     <ChartTooltip
                     cursor={false}
-                    content={<ChartTooltipContent indicator="line"
-                        valueFormatter={(value) => `${value}%`}
-                    />}
+                    content={<ChartTooltipContent 
+                        indicator="line"
+                         formatter={(value, name, item) => (
+                                <div className="flex w-full flex-wrap items-stretch gap-2">
+                                    <div
+                                        className="w-1 shrink-0 rounded-xs"
+                                        style={{ backgroundColor: item.payload.fill}}
+                                    />
+                                    <div className="flex flex-1 flex-col justify-between leading-none gap-1.5">
+                                        <span className="font-medium text-foreground capitalize">Age Group</span>
+                                        <span className="flex w-full justify-between">  
+                                            <span className="text-muted-foreground font-medium">
+                                                {item.payload.ageGroup}
+                                            </span>
+                                                <span className="text-foreground font-mono font-medium tabular-nums">
+                                                {formatNumber(Number(item.payload.users))}
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+                        />}
                     />
-                    <Bar dataKey="users" fill="fill" radius={8}>
+                    <Bar dataKey="percentage" fill="fill" radius={8}>
                         <LabelList
                             position="top"
                             offset={12}
@@ -89,18 +110,8 @@ export function AudienceDemographicsChart({selectedPeriod} : SelectedPeriodProps
             </ChartContainer>
         </CardContent>
         <CardFooter className="flex-col items-start gap-2 text-sm">
-            <div className="flex gap-2 font-medium">
-                {
-                    trending === 'positive' ? `Trending up by ${trendingMargin} this ${selectedPeriod.duration}`
-                        :
-                    `Trending down by ${trendingMargin} this ${selectedPeriod.duration}`
-                }
-                {
-                    trending === 'positive' ?
-                    <TrendingUp className="w-4 h-4 text-green-700"/>
-                    :
-                    <TrendingDown className="w-4 h-4 text-red-700"/>
-                }
+              <div className="flex items-center gap-2 font-medium">
+                {trendingAgeGroup} age group trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
             </div>
             <div className="font-medium text-muted-foreground capitalize">
                 Audience breakdown by age group for <span className="font-bold"> (last {selectedPeriod.duration})</span>
