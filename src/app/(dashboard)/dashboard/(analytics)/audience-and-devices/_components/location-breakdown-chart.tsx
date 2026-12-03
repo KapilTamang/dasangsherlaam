@@ -79,7 +79,7 @@ export function LocationBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                 January - June 2024 <span className="font-bold capitalize ml-1">(Last {selectedPeriod.duration})</span>
             </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
             {locations.map(({ name,  code, indicatorColor }) => {
                 const percent = Math.round((visitorsByLocation[name]/ total) * 1000) / 10
                 return (

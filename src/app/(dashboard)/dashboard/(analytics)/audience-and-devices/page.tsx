@@ -11,6 +11,7 @@ import { AudienceDemographicsChart } from './_components/audience-demograhics-ch
 import { BrowserBreakdownChart } from './_components/browser-breakdown-chart';
 import { LocationBreakdownChart } from './_components/location-breakdown-chart';
 import { OperatingSystemBreakdownChart } from './_components/operating-system-breakdown-chart';
+import { ScreenResoulutionDistributionChart } from './_components/screen-resolution-distribution-chart';
 
 export default function AudienceAndDevices() {
     //Set state for selected period
@@ -92,15 +93,16 @@ export default function AudienceAndDevices() {
                         </section>
                         <section className="device-breakdown-audience-demographics lg:px-6">
                             <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
-                               <AudienceDemographicsChart selectedPeriod={selectedPeriod}/>
-                               <DeviceBreakdownChart selectedPeriod={selectedPeriod}/>
-                               <BrowserBreakdownChart selectedPeriod={selectedPeriod}/>
+                                <AudienceDemographicsChart selectedPeriod={selectedPeriod}/>
+                                <DeviceBreakdownChart selectedPeriod={selectedPeriod}/>
+                                <LocationBreakdownChart selectedPeriod={selectedPeriod}/>
                             </div>
                         </section>
                         <section className="device-breakdown-audience-demographics lg:px-6">
                             <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
-                                <LocationBreakdownChart selectedPeriod={selectedPeriod}/>
+                                <BrowserBreakdownChart selectedPeriod={selectedPeriod}/>
                                 <OperatingSystemBreakdownChart selectedPeriod={selectedPeriod}/>
+                                <ScreenResoulutionDistributionChart selectedPeriod={selectedPeriod}/>
                             </div>
                         </section>
                     </div> 

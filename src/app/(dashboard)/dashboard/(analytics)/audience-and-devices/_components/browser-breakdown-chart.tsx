@@ -41,8 +41,7 @@ const browserData: BrowserData[] = [
     {name: "Safari", visitors: 7310},
     {name: "Edge", visitors: 3120},
     {name: "Firefox", visitors: 2240},
-    {name: "Opera", visitors: 1250},
-    {name: "Others", visitors: 800},
+    {name: "Others", visitors: 1200},
 ]
 
 // Create a key-value map: { Chrome: 18420, Safari: 7310, ... }
@@ -63,7 +62,6 @@ const browsers: Browser[] = [
   { name: "Safari", icon: FaSafari, color: "text-[#0FB5EE]", indicatorColor: "[&>div]:bg-[#0FB5EE]"},
   { name: "Edge", icon: FaEdge, color: "text-[#3277BC]", indicatorColor: "[&>div]:bg-[#3277BC]"},
   { name: "Firefox",icon: FaFirefoxBrowser, color: "text-[#FF7139]", indicatorColor: "[&>div]:bg-[#FF7139]"},
-  { name: "Opera", icon: FaOpera, color: "text-[#FF1B2D]", indicatorColor: "[&>div]:bg-[#FF1B2D]"},
   { name: "Others", icon: FaGlobe, color: "text-[#6b7280]", indicatorColor: "[&>div]:bg-[#6b7280]"},
 ]
 
@@ -78,7 +76,7 @@ export function BrowserBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                 January - June 2024 <span className="font-bold capitalize ml-1">(Last {selectedPeriod.duration})</span>
             </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
             {browsers.map(({ name,  icon: Icon, color, indicatorColor }) => {
                 const percent = Math.round((visitorsByBrowser[name]/ total) * 1000) / 10
                 return (
