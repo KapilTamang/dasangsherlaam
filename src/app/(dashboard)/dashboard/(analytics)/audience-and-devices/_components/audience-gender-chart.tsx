@@ -117,7 +117,7 @@ export function AudienceGenderChart({selectedPeriod}: SelectedPeriodProps) {
             </CardContent>
             <CardFooter className="flex-col items-start gap-2 text-sm">
                 <div className="flex items-center gap-2 font-medium">
-                    {trendingGender} audience trending highest by {trendingMarginGender}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
+                    {trendingGender} audience trending highest by {trendingMarginGender}% for last {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
                 </div>
                 <div className="font-medium text-muted-foreground capitalize">
                     Audience breakdown by gender for <span className="font-bold"> (last {selectedPeriod.duration})</span>

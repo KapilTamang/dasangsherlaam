@@ -31,7 +31,7 @@ const chartData = [
 ]
 
 var trending = "positive"
-const trendingMargin = "4.5"
+const trendingMargin = 4.5
 
 const chartConfig = {
   performance: {
@@ -111,9 +111,9 @@ export function LCPChart() {
         <CardFooter className="flex-col items-start gap-2 text-sm">
             <div className="flex gap-2 font-medium">
                 {
-                    trending === 'positive' ? `Trending up by ${trendingMargin} this week`
+                    trending === 'positive' ? `Trending up by ${trendingMargin}% for last week`
                         :
-                    `Trending down by ${trendingMargin} this week}`
+                    `Trending down by ${trendingMargin}% for last week}`
                 }
                 {
                     trending === 'positive' ?

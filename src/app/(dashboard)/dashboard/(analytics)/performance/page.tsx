@@ -52,7 +52,7 @@ export default function Performance() {
             description: 'CLS (Cumulative Layout Shift)',
             performance: 'negative',
             badgeTitle: 0.3,
-            remarks: 'Poor visual stability, need immediate attention!',
+            remarks: 'Poor visual stability, need immediate attention! Bad performance',
             indicator: 'poor',
              icon: PictureInPicture
         },

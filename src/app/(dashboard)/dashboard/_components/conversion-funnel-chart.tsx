@@ -131,9 +131,9 @@ export function ConversionFunnelChart({selectedPeriod}: SelectedPeriodProps) {
 		<CardFooter className="flex-col items-start gap-2 text-sm">
 			<div className="flex gap-2 font-medium">
                 {
-                        trending === 'positive' ? `Visitor conversion up by ${trendingMargin} this ${selectedPeriod.duration}`
+                        trending === 'positive' ? `Visitor conversion up by ${trendingMargin} for last ${selectedPeriod.duration}`
                         :
-                        `Visitor conversion downb by ${trendingMargin} this ${selectedPeriod.duration}`
+                        `Visitor conversion downb by ${trendingMargin} for last ${selectedPeriod.duration}`
                     }
                     {
                         trending === 'positive' ?

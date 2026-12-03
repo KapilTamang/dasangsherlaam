@@ -150,7 +150,7 @@ export function DeviceBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
         </CardContent>
         <CardFooter className="flex-col items-start gap-2 text-sm">
             <div className="flex items-center gap-2 font-medium">
-                {trendingDevice} users trending highest by {trendingMargin}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
+                {trendingDevice} users trending highest by {trendingMargin}% for last {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
             </div>
             <div className="font-medium text-muted-foreground capitalize">
                 Traffic distribution by device category for <span className="font-bold">(last {selectedPeriod.duration})</span>

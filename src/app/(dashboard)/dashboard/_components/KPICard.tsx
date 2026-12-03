@@ -63,7 +63,7 @@ export function KPICard({ selectedPeriod, data }: KPICardProps) {
         </CardHeader>
         <CardFooter className="flex-col items-start gap-1.5 text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium">
-                {data.remarks} this {selectedPeriod.duration}
+                {data.remarks} for last {selectedPeriod.duration}
                 {
                     data.trending === 'negative' ? 
                     (   

@@ -105,7 +105,7 @@ export function AudienceAgeGroupChart({selectedPeriod}: SelectedPeriodProps) {
             </CardContent>
             <CardFooter className="flex-col items-start gap-2 text-sm">
                 <div className="flex items-center gap-2 font-medium">
-                    {trendingAgeGroup} age group trending highest by {trendingMarginAgeGroup}% this {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
+                    {trendingAgeGroup} age group trending highest by {trendingMarginAgeGroup}% for last {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
                 </div>
                 <div className="font-medium text-muted-foreground capitalize">
                     Audience breakdown by age group for <span className="font-bold"> (last {selectedPeriod.duration})</span>

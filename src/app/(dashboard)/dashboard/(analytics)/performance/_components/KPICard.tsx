@@ -65,7 +65,7 @@ export function KPICard({data}: KPICardProps) {
         </CardContent>
         <CardFooter className="flex-col items-start gap-1.5 text-sm">
             <div className=" flex gap-2 font-medium">
-                {data.remarks}
+                {data.remarks} for last week.
                 {
                     data.performance === 'negative' ? 
                     (   
