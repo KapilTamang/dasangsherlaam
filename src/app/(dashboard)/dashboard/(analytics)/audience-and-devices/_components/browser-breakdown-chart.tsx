@@ -79,12 +79,7 @@ export function BrowserBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
         <CardHeader>
             <CardTitle>Top Browsers</CardTitle>
             <CardDescription className="flex justify-between items-center">
-                <span>
-                    January - June 2024 <span className="font-bold capitalize">(Last {selectedPeriod.duration})</span>
-                </span>
-                <span className="bg-accent text-foreground border p-1.5 rounded-md">
-                    Total Visitors - {formatNumber(Number(total))}
-                </span>
+                January - June 2024 <span className="font-bold capitalize">(Last {selectedPeriod.duration})</span>
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
