@@ -16,7 +16,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CardFooter
 } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 
@@ -43,7 +42,7 @@ const browserData: BrowserData[] = [
     {name: "Edge", visitors: 3120},
     {name: "Firefox", visitors: 2240},
     {name: "Opera", visitors: 1250},
-    {name: "Other", visitors: 800},
+    {name: "Others", visitors: 800},
 ]
 
 // Create a key-value map: { Chrome: 18420, Safari: 7310, ... }
@@ -65,11 +64,8 @@ const browsers: Browser[] = [
   { name: "Edge", icon: FaEdge, color: "text-[#3277BC]", indicatorColor: "[&>div]:bg-[#3277BC]"},
   { name: "Firefox",icon: FaFirefoxBrowser, color: "text-[#FF7139]", indicatorColor: "[&>div]:bg-[#FF7139]"},
   { name: "Opera", icon: FaOpera, color: "text-[#FF1B2D]", indicatorColor: "[&>div]:bg-[#FF1B2D]"},
-  { name: "Other", icon: FaGlobe, color: "text-[#6b7280]", indicatorColor: "[&>div]:bg-[#6b7280]"},
+  { name: "Others", icon: FaGlobe, color: "text-[#6b7280]", indicatorColor: "[&>div]:bg-[#6b7280]"},
 ]
-
-var trendingBrowser = 'Google Chrome'
-const trendingMarginBrowser = '68.1'
 
 const total = browserData.reduce((sum, b) => sum + b.visitors, 0)
 
@@ -78,8 +74,8 @@ export function BrowserBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
     <Card>
         <CardHeader>
             <CardTitle>Top Browsers</CardTitle>
-            <CardDescription className="flex justify-between items-center">
-                January - June 2024 <span className="font-bold capitalize">(Last {selectedPeriod.duration})</span>
+            <CardDescription className="flex items-center">
+                January - June 2024 <span className="font-bold capitalize ml-1">(Last {selectedPeriod.duration})</span>
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -89,8 +85,8 @@ export function BrowserBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                     <div key={name} className="space-y-2">
                         <div className="flex items-center justify-between text-sm">
                             <span className="flex items-center gap-2 font-medium">
-                            <Icon className={`size-4 ${color}`} />
-                            {name}
+                                <Icon className={`size-4 ${color}`} />
+                                {name}
                             </span>
                             <div className="flex gap-4">
                                 <span className="text-muted-foreground">

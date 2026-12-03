@@ -9,6 +9,7 @@ import { DeviceTrendsChart } from './_components/device-trends-chart';
 import { DeviceBreakdownChart } from './_components/device-breakdown-chart';
 import { AudienceDemographicsChart } from './_components/audience-demograhics-chart';
 import { BrowserBreakdownChart } from './_components/browser-breakdown-chart';
+import { LocationBreakdownChart } from './_components/location-breakdown-chart';
 
 export default function AudienceAndDevices() {
     //Set state for selected period
@@ -97,7 +98,7 @@ export default function AudienceAndDevices() {
                         </section>
                         <section className="device-breakdown-audience-demographics lg:px-6">
                             <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
-                            
+                                <LocationBreakdownChart selectedPeriod={selectedPeriod}/>
                             </div>
                         </section>
                     </div> 
