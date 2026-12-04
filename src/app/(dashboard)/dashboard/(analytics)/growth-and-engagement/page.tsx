@@ -1,5 +1,17 @@
+"use client"
+
+import React from 'react'
+import { PeriodSelector } from "../../_components/period-selector";
 
 export default function GrowthAndEngagement() {
+    //Set state for selected period
+    const [selectedPeriod, setSelectedPeriod] = React.useState({
+        id: "",
+        title: "",
+        value: "",
+        duration: ""
+    });
+
     return (
          <div className="dashboard-analytics-growth-and-engagement">
             <div className="flex flex-1 flex-col">
@@ -15,6 +27,7 @@ export default function GrowthAndEngagement() {
                                 </span>
                             </div>
                         </div>
+                         <PeriodSelector getSelectedPeriod={setSelectedPeriod}/>
                         <section>
 
                         </section>
