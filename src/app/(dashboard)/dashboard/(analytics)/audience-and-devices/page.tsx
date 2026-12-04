@@ -91,15 +91,11 @@ export default function AudienceAndDevices() {
                                 <DeviceTrendsChart/>
                             </div>
                         </section>
-                        <section className="device-breakdown-audience-demographics lg:px-6">
+                        <section className="audience-and-devices-charts lg:px-6">
                             <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
                                 <AudienceDemographicsChart selectedPeriod={selectedPeriod}/>
                                 <DeviceBreakdownChart selectedPeriod={selectedPeriod}/>
                                 <LocationBreakdownChart selectedPeriod={selectedPeriod}/>
-                            </div>
-                        </section>
-                        <section className="device-breakdown-audience-demographics lg:px-6">
-                            <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
                                 <BrowserBreakdownChart selectedPeriod={selectedPeriod}/>
                                 <OperatingSystemBreakdownChart selectedPeriod={selectedPeriod}/>
                                 <ScreenResoulutionDistributionChart selectedPeriod={selectedPeriod}/>
