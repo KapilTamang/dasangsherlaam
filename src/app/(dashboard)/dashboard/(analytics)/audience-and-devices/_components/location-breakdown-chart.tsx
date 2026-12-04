@@ -89,9 +89,9 @@ export function LocationBreakdownChart({selectedPeriod}: SelectedPeriodProps) {
                                 <span>
                                     {
                                         code === "" ? 
-                                        <FaFlag className="text-muted-foreground" width={15}/>
+                                        <FaFlag className="text-muted-foreground size-4"/>
                                         :
-                                        <Flag code={`${code}`} format="webp" width={15} ratio="1x1"/>
+                                        <Flag className="size-4" code={`${code}`} format="webp" ratio="1x1"/>
                                     }
                                 </span>
                                 <span>

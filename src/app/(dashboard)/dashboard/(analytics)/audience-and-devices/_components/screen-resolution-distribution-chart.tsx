@@ -75,7 +75,7 @@ export function ScreenResoulutionDistributionChart({selectedPeriod}: SelectedPer
                         <div className="flex items-center justify-between text-sm">
                             <span className="flex items-center gap-2 font-medium">
                                 <span>
-                                   <MonitorSmartphone className={`${color}`} size={20}/>
+                                   <MonitorSmartphone className={`size-4.5 ${color}`}/>
                                 </span>
                                 <span>
                                     {name}

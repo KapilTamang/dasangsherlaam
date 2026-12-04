@@ -81,7 +81,7 @@ export function OperatingSystemBreakdownChart({selectedPeriod}: SelectedPeriodPr
                     <div key={name} className="space-y-2">
                         <div className="flex items-center justify-between text-sm">
                             <span className="flex items-center gap-2 font-medium">
-                                <Icon className={`size-5 ${color}`}/>
+                                <Icon className={`size-4 ${color}`}/>
                                 {name}
                             </span>
                             <div className="flex gap-4">
