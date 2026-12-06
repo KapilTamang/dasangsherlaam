@@ -159,118 +159,118 @@ const [timeRange, setTimeRange] = React.useState("30")
 
   return (
     <Card className="pt-0">
-      <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
-        <div className="grid flex-1 gap-1">
-          <CardTitle>Traffic And Audience Trend</CardTitle>
-          <CardDescription className="capitalize">
-            Showing visitor acquisition for
-            <span className="font-bold"> (last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'})</span>
-          </CardDescription>
-        </div>
-        <Select value={timeRange} onValueChange={setTimeRange}>
-          <SelectTrigger
-            className="hidden w-40 rounded-lg sm:ml-auto sm:flex"
-            aria-label="Select a value"
-          >
-            <SelectValue/>
-          </SelectTrigger>
-          <SelectContent className="rounded-xl">
-			  <SelectItem value="7" className="rounded-lg">
-              Last 7 days
-            </SelectItem>
-			 <SelectItem value="30" className="rounded-lg">
-              Last 30 days
-            </SelectItem>
-			 <SelectItem value="90" className="rounded-lg">
-              Last 3 months
-            </SelectItem>
-            <SelectItem value="365" className="rounded-lg">
-              Last 12 months
-            </SelectItem>
-          </SelectContent>
-        </Select>
-      </CardHeader>
-      <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-        <ChartContainer
-          config={chartConfig}
-          className="aspect-auto h-62.5 w-full"
-        >
-          <AreaChart data={filteredData}>
-            <defs>
-              <linearGradient id="fillRegistered" x1="0" y1="0" x2="0" y2="1">
-                <stop
-                  offset="5%"
-                  stopColor="var(--color-registered)"
-                  stopOpacity={0.8}
-                />
-                <stop
-                  offset="95%"
-                  stopColor="var(--color-registered)"
-                  stopOpacity={0.1}
-                />
-              </linearGradient>
-              <linearGradient id="fillSubscribed" x1="0" y1="0" x2="0" y2="1">
-                <stop
-                  offset="5%"
-                  stopColor="var(--color-subscribed)"
-                  stopOpacity={0.8}
-                />
-                <stop
-                  offset="95%"
-                  stopColor="var(--color-subscribed)"
-                  stopOpacity={0.1}
-                />
-              </linearGradient>
-            </defs>
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="date"
-              tick={{fill: 'var(--color-foreground)'}}
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              minTickGap={32}
-              tickFormatter={(value) => {
-                const date = new Date(value)
-                return date.toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })
-              }}
-            />
-            <ChartTooltip
-              cursor={false}
-              content={
-                <ChartTooltipContent
-                  labelFormatter={(value) => {
-                    return new Date(String(value)).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })
-                  }}
-                  valueFormatter={(value) => formatNumber(Number(value))}
-                  indicator="dot"
-                />
-              }
-            />
-            <Area
-              dataKey="registered"
-              type="natural"
-              fill="url(#fillRegistered)"
-              stroke="var(--color-registered)"
-              stackId="a"
-            />
-            <Area
-              dataKey="subscribed"
-              type="natural"
-              fill="url(#fillSubscribed)"
-              stroke="var(--color-subscribed)"
-              stackId="a"
-            />
-            <ChartLegend content={<ChartLegendContent />} />
-          </AreaChart>
-        </ChartContainer>
-      </CardContent>
+        <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
+            <div className="grid flex-1 gap-1">
+                <CardTitle>Traffic And Audience Trend</CardTitle>
+                <CardDescription className="capitalize">
+                    Showing visitor acquisition for
+                    <span className="font-bold"> (last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'})</span>
+                </CardDescription>
+            </div>
+            <Select value={timeRange} onValueChange={setTimeRange}>
+                <SelectTrigger
+                    className="hidden w-40 rounded-lg sm:ml-auto sm:flex"
+                    aria-label="Select a value"
+                >
+                    <SelectValue/>
+                </SelectTrigger>
+                <SelectContent className="rounded-xl">
+                    <SelectItem value="7" className="rounded-lg">
+                    Last 7 days
+                    </SelectItem>
+                    <SelectItem value="30" className="rounded-lg">
+                    Last 30 days
+                    </SelectItem>
+                    <SelectItem value="90" className="rounded-lg">
+                    Last 3 months
+                    </SelectItem>
+                    <SelectItem value="365" className="rounded-lg">
+                    Last 12 months
+                    </SelectItem>
+                </SelectContent>
+            </Select>
+        </CardHeader>
+        <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
+            <ChartContainer
+            config={chartConfig}
+            className="aspect-auto h-62.5 w-full"
+            >
+                <AreaChart data={filteredData}>
+                    <defs>
+                        <linearGradient id="fillRegistered" x1="0" y1="0" x2="0" y2="1">
+                            <stop
+                            offset="5%"
+                            stopColor="var(--color-registered)"
+                            stopOpacity={0.8}
+                            />
+                            <stop
+                            offset="95%"
+                            stopColor="var(--color-registered)"
+                            stopOpacity={0.1}
+                            />
+                        </linearGradient>
+                        <linearGradient id="fillSubscribed" x1="0" y1="0" x2="0" y2="1">
+                            <stop
+                            offset="5%"
+                            stopColor="var(--color-subscribed)"
+                            stopOpacity={0.8}
+                            />
+                            <stop
+                            offset="95%"
+                            stopColor="var(--color-subscribed)"
+                            stopOpacity={0.1}
+                            />
+                        </linearGradient>
+                    </defs>
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                    dataKey="date"
+                    tick={{fill: 'var(--color-foreground)'}}
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    minTickGap={32}
+                    tickFormatter={(value) => {
+                        const date = new Date(value)
+                        return date.toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        })
+                    }}
+                    />
+                    <ChartTooltip
+                    cursor={false}
+                    content={
+                        <ChartTooltipContent
+                        labelFormatter={(value) => {
+                            return new Date(String(value)).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            })
+                        }}
+                        valueFormatter={(value) => formatNumber(Number(value))}
+                        indicator="dot"
+                        />
+                    }
+                    />
+                    <Area
+                    dataKey="registered"
+                    type="natural"
+                    fill="url(#fillRegistered)"
+                    stroke="var(--color-registered)"
+                    stackId="a"
+                    />
+                    <Area
+                    dataKey="subscribed"
+                    type="natural"
+                    fill="url(#fillSubscribed)"
+                    stroke="var(--color-subscribed)"
+                    stackId="a"
+                    />
+                    <ChartLegend content={<ChartLegendContent />} />
+                </AreaChart>
+            </ChartContainer>
+        </CardContent>
     </Card>
   )
 }
