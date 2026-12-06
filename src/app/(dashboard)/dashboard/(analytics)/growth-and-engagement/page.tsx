@@ -83,11 +83,18 @@ export default function GrowthAndEngagement() {
                                     }
                                 </div>
                             </div>
-                            <div className="fsf">
-                                sdfsfd
-                            </div>
-                            <div className="fsf">
-                                sdfsfd
+                            <div className="audience-growth grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
+                                <div className="audience-growth-chart bg-chart-1 col-span-1 @5xl/main:col-span-2">
+                                    chart
+                                </div>
+                                <div className="visitor-acquisition-audience-retention grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-1 dark:*:data-[slot=card]:bg-card col-span-1">
+                                    <div className="visitor-acquisition bg-chart-2">
+                                        acquisition
+                                    </div>
+                                    <div className="audience-retention bg-chart-3">
+                                        retention
+                                    </div>
+                                </div>
                             </div>
                         </section>
                         <section className="engagement-analytics flex flex-col gap-4 md:gap-6 lg:px-6">
