@@ -175,7 +175,7 @@ export function TrafficSourcesTrendChart() {
                 <div className="grid flex-1 gap-1">
                     <CardTitle>Traffic Trends</CardTitle>
                     <CardDescription>
-                        Showing visitors from different traffic channels for the last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
+                        Showing visitors from different traffic channels for last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
                     </CardDescription>
                 </div>
                 <Select value={timeRange} onValueChange={setTimeRange}>

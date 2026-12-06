@@ -143,7 +143,7 @@ export function ConversionFunnelChart({selectedPeriod}: SelectedPeriodProps) {
                     }
             </div>
 			<div className="capitalize text-muted-foreground">
-				Visitor conversion for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+				Visitor conversion for <span className="font-bold">(last {selectedPeriod.duration})</span>
 			</div>
 		</CardFooter>
     </Card>

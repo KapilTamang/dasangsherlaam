@@ -102,7 +102,7 @@ const [timeRange, setTimeRange] = React.useState("30")
             <div className="grid flex-1 gap-1">
                 <CardTitle>Audience Overview</CardTitle>
                 <CardDescription>
-                    Showing total visitors vs unique visitors for the last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
+                    Showing total visitors vs unique visitors for last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
                 </CardDescription>
             </div>
             <Select value={timeRange} onValueChange={setTimeRange}>

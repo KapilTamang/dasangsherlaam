@@ -156,7 +156,7 @@ return date >= startDate
         <div className="grid flex-1 gap-1">
           <CardTitle>Page Views Per Visitor</CardTitle>
           <CardDescription>
-            Showing average page views per visitor for the last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
+            Showing average page views per visitor for last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
           </CardDescription>
         </div>
         <Select value={timeRange} onValueChange={setTimeRange}>

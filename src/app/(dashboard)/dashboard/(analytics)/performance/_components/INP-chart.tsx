@@ -123,7 +123,7 @@ export function INPChart() {
                 }
             </div>
             <div className="font-medium text-muted-foreground capitalize">
-                INP performance breakdown for the <span className="font-bold"> (last week)</span>
+                INP performance breakdown for <span className="font-bold"> (last week)</span>
             </div>
         </CardFooter>
     </Card>

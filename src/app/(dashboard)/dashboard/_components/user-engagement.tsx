@@ -112,7 +112,7 @@ export function UserEngagement({selectedPeriod}: SelectedPeriodProps) {
                 {trendingSource} traffic trending highest by {trendingMargin}% for last {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
             </div>
             <div className="capitalize text-muted-foreground">
-                User engagement breakdown by traffic for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+                User engagement breakdown by traffic for <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>

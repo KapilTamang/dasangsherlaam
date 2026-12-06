@@ -77,7 +77,7 @@ export function KPICard({ selectedPeriod, data }: KPICardProps) {
                 }
             </div>
             <div className="text-muted-foreground capitalize">
-                Total {data.description} for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+                {data.description} for <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>

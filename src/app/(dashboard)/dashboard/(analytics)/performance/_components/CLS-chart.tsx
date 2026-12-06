@@ -123,7 +123,7 @@ export function CLSChart() {
                 }
             </div>
             <div className="font-medium text-muted-foreground capitalize">
-                CLS performance breakdown for the <span className="font-bold"> (last week)</span>
+                CLS performance breakdown for <span className="font-bold"> (last week)</span>
             </div>
         </CardFooter>
     </Card>

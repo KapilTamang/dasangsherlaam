@@ -119,7 +119,7 @@ export function PageViewsByCategoriesChart({selectedPeriod}: SelectedPeriodProps
                 {trendingCategory} category trending highest by {trendingMargin}% for last {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
             </div>
             <div className="capitalize text-muted-foreground">
-                Page views by categories breakdown for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+                Page views by categories breakdown for <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>

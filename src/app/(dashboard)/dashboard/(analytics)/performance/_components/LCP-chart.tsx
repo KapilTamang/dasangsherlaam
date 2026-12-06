@@ -123,7 +123,7 @@ export function LCPChart() {
                 }
             </div>
             <div className="font-medium text-muted-foreground capitalize">
-                LCP performance breakdown for the <span className="font-bold"> (last week)</span>
+                LCP performance breakdown for <span className="font-bold"> (last week)</span>
             </div>
         </CardFooter>
     </Card>

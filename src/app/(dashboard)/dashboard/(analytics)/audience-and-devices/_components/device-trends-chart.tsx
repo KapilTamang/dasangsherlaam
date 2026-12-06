@@ -106,7 +106,7 @@ const [timeRange, setTimeRange] = React.useState("30")
             <div className="grid flex-1 gap-1">
                 <CardTitle>Device Trends</CardTitle>
                 <CardDescription>
-                    Showing how users access, navigate, and convert across different screen sizes. for the last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
+                    Showing how users access, navigate, and convert across different screen sizes for last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'} 
                 </CardDescription>
             </div>
             <Select value={timeRange} onValueChange={setTimeRange}>

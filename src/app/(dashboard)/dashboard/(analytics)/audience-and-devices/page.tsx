@@ -22,7 +22,7 @@ export default function AudienceAndDevices() {
         duration: ""
     });
 
-     const KPICardData = [
+    const KPICardData = [
         {
 			title: 32345,
 			description: 'Total Visitors',

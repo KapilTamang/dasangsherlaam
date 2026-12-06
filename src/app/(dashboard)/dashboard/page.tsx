@@ -24,7 +24,7 @@ export default function Dashboard() {
 	const KPICardsData = [
 		{
 			title: 53400,
-			description: 'Visitors',
+			description: 'Toal Visitors',
 			badgeTitle: 12.5,
 			trending: 'positive',
 			remarks: 'Visitors trending up',

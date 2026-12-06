@@ -138,7 +138,7 @@ export function AudienceChart({selectedPeriod} : SelectedPeriodProps) {
                     }
             </div>
             <div className="capitalize text-muted-foreground">
-                Visitor breakdown for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+                Visitor breakdown for <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>

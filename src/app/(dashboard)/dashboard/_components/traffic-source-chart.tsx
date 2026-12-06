@@ -167,7 +167,7 @@ export function TrafficSourceChart({selectedPeriod} : SelectedPeriodProps) {
                 {trendingSource} traffic trending highest by {trendingMargin}% for last {selectedPeriod.duration} <TrendingUp className="h-4 w-4 text-green-700" />
             </div>
             <div className="capitalize text-muted-foreground">
-                Traffic breakdown for the <span className="font-bold">(last {selectedPeriod.duration})</span>
+                Traffic breakdown for <span className="font-bold">(last {selectedPeriod.duration})</span>
             </div>
         </CardFooter>
     </Card>
