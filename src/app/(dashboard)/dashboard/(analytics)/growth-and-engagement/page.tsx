@@ -11,7 +11,7 @@ const KPICardData = [
 			description: 'Total Visitors',
 			badgeTitle: 20,
 			trending: 'negative',
-			remarks: 'Declining user traffics',
+			remarks: 'Traffic trending down',
             format: 'count',
             icon: UserRoundGroup
 		},
@@ -20,7 +20,7 @@ const KPICardData = [
 			description: 'New Visitors',
 			badgeTitle: 3.5,
 			trending: 'positive',
-			remarks: 'New visitors trending up',
+			remarks: 'User acquisition slightly trending up',
             format: 'count',
             icon: UserRoundPlus
 		},
@@ -29,7 +29,7 @@ const KPICardData = [
 			description: 'Returning Visitors',
 			badgeTitle: 8.4,
 			trending: 'positive',
-			remarks: 'Strong user retention',
+			remarks: 'User retention strongly trending up',
             format: 'count',
             icon: RefreshCcw
         },
@@ -38,7 +38,7 @@ const KPICardData = [
 			description: 'Growth Rate',
 			badgeTitle: 2,
 			trending: 'positive',
-			remarks: 'Strong user acquitision',
+			remarks: 'Traffic growth slightly trending up',
             format: 'percentage',
             icon: ChartNoAxesCombined
 		}
@@ -70,13 +70,44 @@ export default function GrowthAndEngagement() {
                             </div>
                         </div>
                         <PeriodSelector getSelectedPeriod={setSelectedPeriod}/>
-                         <section className="anlaytics-cards">
-                            <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
-                                {
-                                    KPICardData.map((cardData, _index) => (
-                                        <KPICard key={_index} selectedPeriod={selectedPeriod} data={cardData}/>
-                                    ))
-                                }
+                        <section className="growth-analytics flex flex-col gap-4 md:gap-6 lg:px-6">
+                            <div className='border-l-2 border-l-chart-2 pl-2 text-[1rem] md:text-[1.2rem] text-foreground font-bold capitalize'>
+                                growth analtytics
+                            </div>
+                            <div className="anlaytics-cards">
+                                <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
+                                    {
+                                        KPICardData.map((cardData, _index) => (
+                                            <KPICard key={_index} selectedPeriod={selectedPeriod} data={cardData}/>
+                                        ))
+                                    }
+                                </div>
+                            </div>
+                            <div className="fsf">
+                                sdfsfd
+                            </div>
+                            <div className="fsf">
+                                sdfsfd
+                            </div>
+                        </section>
+                        <section className="engagement-analytics flex flex-col gap-4 md:gap-6 lg:px-6">
+                            <div className='border-l-2 border-l-chart-3 pl-2 text-[1rem] md:text-[1.2rem] text-foreground font-bold capitalize'>
+                                Engagement analtytics
+                            </div>
+                            <div className="anlaytics-cards">
+                                <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
+                                    {
+                                        KPICardData.map((cardData, _index) => (
+                                            <KPICard key={_index} selectedPeriod={selectedPeriod} data={cardData}/>
+                                        ))
+                                    }
+                                </div>
+                            </div>
+                            <div className="fsf">
+                                sdfsfd
+                            </div>
+                            <div className="fsf">
+                                sdfsfd
                             </div>
                         </section>
                     </div> 
