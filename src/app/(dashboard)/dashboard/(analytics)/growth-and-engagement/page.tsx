@@ -3,7 +3,8 @@
 import React from 'react'
 import { PeriodSelector } from "../../_components/period-selector";
 import { KPICard } from '../../_components/KPICard';
-import { UserRoundGroup, UserRoundPlus, RefreshCcw, ChartNoAxesCombined } from 'lucide-react';
+import { UserRoundGroup, UserRoundPlus, RefreshCcw, ChartNoAxesCombined, UserPlus } from 'lucide-react';
+import { KPICardMini } from '../../_components/KPICard-mini';
 
 const KPICardData = [
         {
@@ -44,6 +45,22 @@ const KPICardData = [
 		}
 	]
 
+const KPICardMiniData = [
+    {
+        title: 65,
+        description: 'Vistor Acquisition',
+        subtitle: 'New visitor ratio',
+        color: 'chart-1',
+        icon: UserPlus
+    },
+    {
+        title: 31.5,
+        description: 'Visitor Retention',
+        subtitle: 'Returning visitor rate',
+        color: 'chart-2',
+        icon: RefreshCcw
+    }
+] 
 
 export default function GrowthAndEngagement() {
     //Set state for selected period
@@ -83,38 +100,17 @@ export default function GrowthAndEngagement() {
                                     }
                                 </div>
                             </div>
-                            <div className="audience-growth grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @5xl/main:grid-cols-3 dark:*:data-[slot=card]:bg-card">
-                                <div className="audience-growth-chart bg-chart-1 col-span-1 @5xl/main:col-span-2">
+                            <div className="audience-growth grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
+                                <div className="audience-growth-chart col-span-1 @5xl/main:col-span-3">
                                     chart
                                 </div>
                                 <div className="visitor-acquisition-audience-retention grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-1 dark:*:data-[slot=card]:bg-card col-span-1">
-                                    <div className="visitor-acquisition bg-chart-2">
-                                        acquisition
-                                    </div>
-                                    <div className="audience-retention bg-chart-3">
-                                        retention
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                        <section className="engagement-analytics flex flex-col gap-4 md:gap-6 lg:px-6">
-                            <div className='border-l-2 border-l-chart-3 pl-2 text-[1rem] md:text-[1.2rem] text-foreground font-bold capitalize'>
-                                Engagement analtytics
-                            </div>
-                            <div className="anlaytics-cards">
-                                <div  className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
                                     {
-                                        KPICardData.map((cardData, _index) => (
-                                            <KPICard key={_index} selectedPeriod={selectedPeriod} data={cardData}/>
+                                        KPICardMiniData.map((cardData, _index) => (
+                                            <KPICardMini key={_index} selectedPeriod={selectedPeriod} data={cardData}/>
                                         ))
                                     }
                                 </div>
-                            </div>
-                            <div className="fsf">
-                                sdfsfd
-                            </div>
-                            <div className="fsf">
-                                sdfsfd
                             </div>
                         </section>
                     </div> 
