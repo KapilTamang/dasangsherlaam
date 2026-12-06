@@ -163,7 +163,7 @@ const [timeRange, setTimeRange] = React.useState("30")
         <div className="grid flex-1 gap-1">
           <CardTitle>Traffic And Audience Trend</CardTitle>
           <CardDescription className="capitalize">
-            Showing visitor acquisition for the 
+            Showing visitor acquisition for
             <span className="font-bold"> (last {timeRange === '7' ? 'week' : timeRange === '30' ? 'month' : timeRange === '90' ? 'quarter' : 'year'})</span>
           </CardDescription>
         </div>

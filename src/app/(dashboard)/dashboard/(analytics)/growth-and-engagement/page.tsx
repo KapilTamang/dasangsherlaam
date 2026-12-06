@@ -5,6 +5,7 @@ import { PeriodSelector } from "../../_components/period-selector";
 import { KPICard } from '../../_components/KPICard';
 import { UserRoundGroup, UserRoundPlus, RefreshCcw, ChartNoAxesCombined, UserPlus } from 'lucide-react';
 import { KPICardMini } from '../../_components/KPICard-mini';
+import { AudienceGrowthChart } from './_components/audience-growth-chart';
 
 const KPICardData = [
         {
@@ -102,7 +103,7 @@ export default function GrowthAndEngagement() {
                             </div>
                             <div className="audience-growth grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
                                 <div className="audience-growth-chart col-span-1 @5xl/main:col-span-3">
-                                    chart
+                                    <AudienceGrowthChart/>
                                 </div>
                                 <div className="visitor-acquisition-audience-retention grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-1 dark:*:data-[slot=card]:bg-card col-span-1">
                                     {
