@@ -9,6 +9,7 @@ import { UserRoundGroup, UserRoundPlus, RefreshCcw, ChartNoAxesCombined, UserPlu
 import { KPICardMini } from '../../_components/KPICard-mini';
 import { AudienceGrowthChart } from './_components/audience-growth-chart';
 import { EngagementTrendChart } from './_components/engagement-trend-chart';
+import { ScrollDepthDistributionChart } from './_components/scroll-depth-distribution-chart';
 
 const KPICardDataGrowth = [
     {
@@ -174,7 +175,7 @@ export default function GrowthAndEngagement() {
                                     <EngagementTrendChart/>
                                 </div>
                                 <div className="scroll-depth-distribution col-span-1">
-                                    Scroll depth
+                                    <ScrollDepthDistributionChart selectedPeriod={selectedPeriod}/>
                                 </div>
                             </div>
                         </section>
