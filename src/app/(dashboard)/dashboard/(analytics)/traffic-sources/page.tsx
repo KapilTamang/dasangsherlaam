@@ -80,7 +80,7 @@ export default function TrafficSources() {
                             }
                             </div>
                         </section>
-                        <section className="traffic-sources-trend-chart lg:px-6">
+                        <section className="traffic-sources-trend-chart lg:px-6 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs dark:*:data-[slot=card]:bg-card">
                             <TrafficSourcesTrendChart/>
                         </section>
                          <section className="traffic-source-performance">
