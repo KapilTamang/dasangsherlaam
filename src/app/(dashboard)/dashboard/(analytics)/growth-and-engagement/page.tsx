@@ -8,6 +8,7 @@ import { UserRoundGroup, UserRoundPlus, RefreshCcw, ChartNoAxesCombined, UserPlu
 } from 'lucide-react';
 import { KPICardMini } from '../../_components/KPICard-mini';
 import { AudienceGrowthChart } from './_components/audience-growth-chart';
+import { EngagementTrendChart } from './_components/engagement-trend-chart';
 
 const KPICardDataGrowth = [
     {
@@ -170,7 +171,7 @@ export default function GrowthAndEngagement() {
                             </div>
                             <div className="engagement-trend-scroll-depth grid grid-cols-1 gap-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
                                 <div className="engagement-trend-chart col-span-1 @5xl/main:col-span-3">
-                                    Engagement
+                                    <EngagementTrendChart/>
                                 </div>
                                 <div className="scroll-depth-distribution col-span-1">
                                     Scroll depth
