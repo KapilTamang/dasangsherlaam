@@ -1,5 +1,9 @@
 "use client"
 
+import { DataTable } from "../../data-table/post-table/data-table"
+import {columns, type Blog } from "../../data-table/post-table/columns"
+import blogs from "@/data/blogs"
+
 export default function Post() {
     return (
         <div className="dashboard-home">
@@ -15,6 +19,12 @@ export default function Post() {
                             </div>
                         </div>
                         <section className="post-table">
+                            <DataTable 
+                            columns={columns}
+                            data={blogs}
+                            filterColumnId="category"
+                            filterLabel="Categories"
+                            />
                         </section>
                     </div>
                 </div>

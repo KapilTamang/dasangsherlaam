@@ -16,15 +16,15 @@ const data: Blog[] = blogs
 export  function TopContent({selectedPeriod}: SelectedPeriodProps) {
     return(
         <div className="w-full flex flex-col gap-4 bg-secondary p-4 md:p-6 rounded-xl">
-             <div className="font-medium">Top Contents 
+            <div className="font-medium">Top Contents 
                 <span className="font-normal capitalize"> (last {selectedPeriod.duration})</span>
             </div>
-            <DataTable
-                columns={columns}
-                data={data}
-                filterColumnId="category"
-                filterLabel="Categories"
-            />
+                <DataTable
+                    columns={columns}
+                    data={data}
+                    filterColumnId="category"
+                    filterLabel="Categories"
+                />
         </div>
     )
 }
