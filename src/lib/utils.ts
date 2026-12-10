@@ -66,3 +66,15 @@ export const formatNumber = (num: number): string => {
 
   return String(num);
 };
+
+// Function to shorten the text
+export function createExcerpt(text: string | null | undefined, maxLength = 80): string {
+  if (!text) return "";
+  if (text.length <= maxLength) return text;
+  
+  // Optional: trim to the last space so words aren't cut in half
+  const trimmed = text.slice(0, maxLength);
+  const lastSpaceIndex = trimmed.lastIndexOf(" ");
+  
+  return (lastSpaceIndex > 0 ? trimmed.slice(0, lastSpaceIndex) : trimmed) + "...";
+}
