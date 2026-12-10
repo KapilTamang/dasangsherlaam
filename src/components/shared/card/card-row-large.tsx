@@ -8,7 +8,6 @@ interface cardItem {
     description: string;
     category: string;
     imageURL: string;
-    date: Date;
     author: string; 
 }
 

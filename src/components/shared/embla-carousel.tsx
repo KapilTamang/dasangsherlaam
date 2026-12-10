@@ -13,7 +13,7 @@ interface carouselProps {
     description: string;
     category: string;
     imageURL: string;
-    date: Date;
+    publishedDate: Date;
     author: string; 
 }
 

@@ -4,6 +4,8 @@ import { DataTable } from "../../data-table/post-table/data-table"
 import {columns, type Blog } from "../../data-table/post-table/columns"
 import blogs from "@/data/blogs"
 
+const data: Blog[] = blogs;
+
 export default function Post() {
     return (
         <div className="dashboard-home">
@@ -18,10 +20,10 @@ export default function Post() {
                                 </span>
                             </div>
                         </div>
-                        <section className="post-table">
+                        <section className="post-table bg-secondary p-4 md:p-6 rounded-xl">
                             <DataTable 
                             columns={columns}
-                            data={blogs}
+                            data={data}
                             filterColumnId="category"
                             filterLabel="Categories"
                             />

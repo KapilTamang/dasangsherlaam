@@ -10,7 +10,7 @@ interface cardItem {
     description: string;
     category: string;
     imageURL: string;
-    date: Date;
+    publishedDate: Date;
     author: string;
 }
 
@@ -48,7 +48,7 @@ export default function CardRow({data, type} : cardItemProps) {
                             </span>
                         </div>
                         <div className="card-footer-date">
-                            {data.date.toLocaleDateString()}
+                            {data.publishedDate.toLocaleDateString()}
                         </div>
                     </footer>
                 </div>

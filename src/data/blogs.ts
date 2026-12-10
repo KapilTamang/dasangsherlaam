@@ -5,7 +5,8 @@
     description: string;
     category: string;
     imageURL: string;
-    date: Date;
+    publishedDate: Date;
+    updatedDate: Date;
     author: string; 
     views: number;
     visitors: number;
@@ -13,6 +14,7 @@
     likes: number;
     averageTime: number;
     averageScrollDepth: number;
+    status: 'published'| 'draft' | 'archived'
 }   
 
 const blogs: Blog[] = [
@@ -30,14 +32,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'featured',
         imageURL: '/images/featured.jpg',
-        date: new Date("2025-06-21"),
+        publishedDate: new Date("2025-06-21"),
+        updatedDate: new Date("2025-06-21"),
         author: 'Dasang',
         views: 10200,
         visitors: 9500,
         shares: 1200,
         likes: 5400,
         averageTime: 160000,
-        averageScrollDepth: 75
+        averageScrollDepth: 75,
+        status: 'published'
     },
     {
         id: 2,
@@ -53,14 +57,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'science and technology',
         imageURL: '/images/blog1.jpg',
-        date: new Date("2025-06-26"),
+        publishedDate: new Date("2025-06-26"),
+        updatedDate: new Date("2025-06-26"),
         author: 'Dasang',
         views: 9700,
         visitors: 7500,
         shares: 1200,
         likes: 4400,
         averageTime: 180456,
-        averageScrollDepth: 55
+        averageScrollDepth: 55,
+        status: 'published'
     },
     {
         id: 3,
@@ -76,14 +82,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'amazing facts',
         imageURL: '/images/blog2.jpg',
-        date: new Date("2025-07-02"),
+        publishedDate: new Date("2025-07-02"),
+        updatedDate: new Date("2025-07-02"),
         author: 'Dasang',
         views: 8700,
         visitors: 3500,
         shares: 1100,
         likes: 4100,
         averageTime: 456045,
-        averageScrollDepth: 88
+        averageScrollDepth: 88,
+        status: 'draft'
     },
     {
         id: 4,
@@ -99,14 +107,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'science and technology',
         imageURL: '/images/blog3.jpg',
-        date: new Date("2025-07-10"),
+        publishedDate: new Date("2025-07-10"),
+        updatedDate: new Date("2025-07-10"),
         author: 'Dasang',
         views: 7300,
         visitors: 4500,
         shares: 900,
         likes: 3600,
         averageTime: 345876,
-        averageScrollDepth: 65
+        averageScrollDepth: 65,
+        status: 'archived'
     },
     {
         id: 5,
@@ -122,14 +132,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'travel and tourism',
         imageURL: '/images/blog4.jpg',
-        date: new Date("2025-07-29"),
+        publishedDate: new Date("2025-07-29"),
+        updatedDate: new Date("2025-07-29"),
         author: 'Dasang',
         views: 6300,
         visitors: 6500,
         shares: 650,
         likes: 3400,
         averageTime: 350776,
-        averageScrollDepth: 67
+        averageScrollDepth: 67,
+        status: 'published'
     },
     {
         id: 6,
@@ -145,14 +157,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'science and technology',
         imageURL: '/images/blog5.jpg',
-        date: new Date("2025-08-01"),
+        publishedDate: new Date("2025-08-01"),
+        updatedDate: new Date("2025-08-01"),
         author: 'Dasang',
         views: 6100,
         visitors: 5400,
         shares: 1650,
         likes: 5400,
         averageTime: 150660,
-        averageScrollDepth: 90
+        averageScrollDepth: 90,
+        status: 'published'
     },
     {
         id: 7,
@@ -168,14 +182,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'amazing facts',
         imageURL: '/images/blog6.jpg',
-        date: new Date("2025-08-13"),
+        publishedDate: new Date("2025-08-13"),
+        updatedDate: new Date("2025-08-13"),
         author: 'Dasang',
         views: 6100,
         visitors: 5400,
         shares: 1650,
         likes: 5400,
         averageTime: 200654,
-        averageScrollDepth: 56
+        averageScrollDepth: 56,
+        status: 'draft'
     },
     {
         id: 8,
@@ -191,14 +207,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'exclusive',
         imageURL: '/images/exclusive.jpg',
-        date: new Date("2025-08-25"),
+        publishedDate: new Date("2025-08-25"),
+        updatedDate: new Date("2025-08-25"),
         author: 'Dasang',
         views: 6100,
         visitors: 5400,
         shares: 1600,
         likes: 5400,
         averageTime: 120000,
-        averageScrollDepth: 45
+        averageScrollDepth: 45,
+        status: 'archived'
     },
     {
         id: 9,
@@ -214,14 +232,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'exclusive',
         imageURL: '/images/exclusive1.jpg',
-        date: new Date("2025-09-04"),
+        publishedDate: new Date("2025-09-04"),
+        updatedDate: new Date("2025-09-04"),
         author: 'Dasang',
         views: 6100,
         visitors: 5400,
         shares: 1650,
         likes: 5400,
         averageTime: 230000,
-        averageScrollDepth: 70
+        averageScrollDepth: 70,
+        status: 'published'
     },
     {
         id: 10,
@@ -237,14 +257,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'exclusive',
         imageURL: '/images/exclusive2.jpg',
-        date: new Date("2025-09-13"),
+        publishedDate: new Date("2025-09-13"),
+        updatedDate: new Date("2025-09-13"),
         author: 'Dasang',
         views: 6100,
         visitors: 5400,
         shares:  1650,
         likes: 5400,
         averageTime: 180800,
-        averageScrollDepth: 64
+        averageScrollDepth: 64,
+        status: 'draft'
     },
     {
         id: 11,
@@ -260,14 +282,16 @@ const blogs: Blog[] = [
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
         category: 'exclusive',
         imageURL: '/images/exclusive3.jpg',
-        date: new Date("2026-01-15"),
+        publishedDate: new Date("2026-01-15"),
+        updatedDate: new Date("2026-01-15"),
         author: 'Dasang',
         views: 6100,
         visitors: 5400,
         shares: 1650,
         likes: 5400,
         averageTime: 210600,
-        averageScrollDepth: 65
+        averageScrollDepth: 65,
+        status: 'archived'
     },
     
 ];

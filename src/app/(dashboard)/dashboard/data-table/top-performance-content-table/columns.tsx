@@ -10,16 +10,15 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { features } from "./features"
-import { formatAnalyticsTime, formatNumber } from "@/lib/utils"
+import { formatAnalyticsTime, formatNumber, createExcerpt } from "@/lib/utils"
 
 export type Blog = {
     id: number
     title: string
     category: string
-    date: Date
+    publishedDate: Date
     views: number
     shares: number
-    likes: number
     averageTime: number
     averageScrollDepth: number
 }
@@ -96,6 +95,9 @@ export const columns = columnHelper.columns([
     }),
     columnHelper.accessor("title", {
         header: ({ column }) => <SortableHeader column={column} title="Article" sorted={false}/>,
+        cell: ({getValue}) => {
+            return createExcerpt(getValue(), 50)
+        },
         enableSorting: false
     }),
     columnHelper.accessor("category", {
@@ -130,8 +132,8 @@ export const columns = columnHelper.columns([
         },
         sortFn: sortFn_basic,
     }),
-    columnHelper.accessor("date", {
-        header: ({ column }) => <SortableHeader column={column} title="Published at" sorted={column.getIsSorted()}/>,
+    columnHelper.accessor("publishedDate", {
+        header: ({ column }) => <SortableHeader column={column} title="Published At" sorted={column.getIsSorted()}/>,
         cell: ({getValue}) => {
             const date = new Date(getValue())
             return date.toLocaleDateString("en-US", {
