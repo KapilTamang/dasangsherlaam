@@ -5,7 +5,7 @@ import {
   sortFn_basic,
 } from "@tanstack/react-table"
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react"
-
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { features } from "./features"
 import { formatAnalyticsTime, formatNumber, createExcerpt } from "@/lib/utils"
@@ -79,6 +79,47 @@ export const columns = columnHelper.columns([
         header: ({ column }) => <SortableHeader column={column} title="Category" sorted={false}/>,
         enableSorting: false
     }),
+    columnHelper.accessor("status", {
+        header: ({ column }) => <SortableHeader column={column} title="Status" sorted={false}/>,
+        cell: ({getValue}) => {
+            const status = getValue()
+            return (
+                <>
+                    {   
+                        status === 'published' && 
+                        <Badge className="flex items-center gap-1.5 bg-green-600/20 text-foreground/80">
+                                <span className="h-2 w-2 rounded-full bg-green-700"/> {status}
+                        </Badge> 
+                    }
+                    {   
+                        status === 'draft' && 
+                        <Badge className="flex items-center gap-1.5 bg-yellow-500/20 text-foreground/80">
+                                <span className="h-2 w-2 rounded-full bg-yellow-600"/> {status}
+                        </Badge> 
+                    }
+                    {   
+                        status === 'archived' && 
+                        <Badge className="flex items-center gap-1.5 bg-foreground/10 text-muted-foreground">
+                                <span className="h-2 w-2 rounded-full bg-foreground/70"/> {status}
+                        </Badge> 
+                    }
+                </>
+            )
+        },
+        enableSorting: false
+    }),
+    columnHelper.accessor("updatedDate", {
+        header: ({ column }) => <SortableHeader column={column} title="Updated At" sorted={column.getIsSorted()}/>,
+        cell: ({getValue}) => {
+            const date = new Date(getValue())
+            return date.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+            })
+        },
+        sortFn: sortFn_basic,
+    }),
     columnHelper.accessor("publishedDate", {
         header: ({ column }) => <SortableHeader column={column} title="Published At" sorted={column.getIsSorted()}/>,
         cell: ({getValue}) => {
@@ -90,5 +131,5 @@ export const columns = columnHelper.columns([
             })
         },
         sortFn: sortFn_basic,
-    }),
+    })
 ])
