@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { useTable, type ColumnDef } from "@tanstack/react-table"
 import {
   ChevronLeft,
@@ -11,7 +12,7 @@ import {
   Search,
 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -28,7 +29,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-
+import { Tabs,TabsList, TabsTrigger, } from "@/components/ui/tabs"
+import { Plus } from "lucide-react"
 import { features } from "./features"
 
 
@@ -38,16 +40,18 @@ interface DataTableProps<TData extends Record<string, any>> {
     columns: ColumnDef<typeof features, TData, any>[]
     data: TData[]
     /** Column id used by the dropdown filter (options are derived from data) */
-    filterColumnId?: string
-    filterLabel?: string
+    categoryFilterColumnId?: string
+    categoryFilterLabel?: string
+    statusFilterColumnId?: string
     searchPlaceholder?: string
 }
 
 export function DataTable<TData extends Record<string, any>>({
     columns,
     data,
-    filterColumnId,
-    filterLabel = "Filter",
+    categoryFilterColumnId,
+    categoryFilterLabel,
+    statusFilterColumnId,
     searchPlaceholder = "Search by title...",
 }: DataTableProps<TData>) {
 
@@ -61,19 +65,41 @@ const table = useTable({
 
 const { globalFilter, columnFilters, sorting, pagination } = table.state
 
-// Unique filter options built from the data
-const filterOptions = React.useMemo(() => {
-    if (!filterColumnId) return []
-        return Array.from(new Set(data.map((row) => String(row[filterColumnId]))))
-        .sort()
-        .map((value) => ({ label: value, value }))
-}, [data, filterColumnId])
+// Unique category filter options built from the data
+const categoryFilterOptions = React.useMemo(() => {
+    if (!categoryFilterColumnId) return []
+        return Array.from
+        (new Set(
+            data.map((row) => String(row[categoryFilterColumnId]))))
+            .sort()
+            .map((value) => ({ label: value, value }
+                
+            ))
+}, [data, categoryFilterColumnId])
 
-const filterColumn = filterColumnId
-    ? table.getColumn(filterColumnId)
+const categoryFilterColumn = categoryFilterColumnId
+    ? table.getColumn(categoryFilterColumnId)
     : undefined
 
-const filterValue = (filterColumn?.getFilterValue() as string) ?? "all"
+const categoryFilterValue = (categoryFilterColumn?.getFilterValue() as string) ?? "all"
+
+// Unique status filter options built from data
+const statusFilterOptions = React.useMemo(() => {
+    if (!statusFilterColumnId) return []
+    return Array.from(
+        new Set(
+            data
+            .map((row) => String(row[statusFilterColumnId]))
+            .filter(Boolean)
+        )
+    ).sort()
+}, [data, statusFilterColumnId])
+
+const statusFilterColumn = statusFilterColumnId
+    ? table.getColumn(statusFilterColumnId)
+    : undefined
+
+const statusFilterValue = (statusFilterColumn?.getFilterValue() as string) ?? "all"
 
 const isDirty =
     !!globalFilter ||
@@ -87,7 +113,35 @@ const isDirty =
 
     return (
         <div className="space-y-4 rounded-xl">
-        {/* Toolbar */}
+            {/* Toolbar */}
+            <div className="status-tabs">
+                {statusFilterColumn && (
+                    <Tabs
+                    value={statusFilterValue}
+                    onValueChange={(value) => {
+                        statusFilterColumn.setFilterValue(
+                        value === "all" ? undefined : value
+                        )
+                        table.setPageIndex(0)
+                    }}
+                    >
+                        <TabsList>
+                            <TabsTrigger value="all">
+                                All
+                            </TabsTrigger>
+                            {statusFilterOptions.map((status) => (
+                                <TabsTrigger
+                                key={status}
+                                value={status}
+                                className="capitalize"
+                                >
+                                    {status}
+                                </TabsTrigger>
+                            ))}
+                        </TabsList>
+                    </Tabs>
+                )}
+            </div>
             <div className="flex flex-col gap-4 justify-between sm:flex-row sm:items-center">
                 <div className="relative w-full sm:max-w-sm">
                     <Search className="absolute left-2.5 top-4 h-4 w-4 text-muted-foreground" />
@@ -99,25 +153,25 @@ const isDirty =
                     />
                 </div>
                 <div className="flex items-center gap-4">
-                    {filterColumn && (
-                    <Select
-                        value={filterValue}
-                        onValueChange={(v) =>
-                        filterColumn.setFilterValue(v === "all" ? undefined : v)
-                        }
-                    >
-                        <SelectTrigger className="w-full sm:w-60 bg-background">
-                            <SelectValue placeholder={filterLabel} />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="all">All {filterLabel}</SelectItem>
-                            {filterOptions.map((o) => (
-                                    <SelectItem key={o.value} value={o.value}>
-                                    {o.label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                    {categoryFilterColumn && (
+                        <Select
+                            value={categoryFilterValue}
+                            onValueChange={(v) =>
+                            categoryFilterColumn.setFilterValue(v === "all" ? undefined : v)
+                            }
+                        >
+                            <SelectTrigger className="w-full sm:w-60 bg-background">
+                                <SelectValue placeholder={categoryFilterLabel} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">All {categoryFilterLabel}</SelectItem>
+                                {categoryFilterOptions.map((o) => (
+                                        <SelectItem key={o.value} value={o.value}>
+                                        {o.label}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     )}
 
                     <Button
