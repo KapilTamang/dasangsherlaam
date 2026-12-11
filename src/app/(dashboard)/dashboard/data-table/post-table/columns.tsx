@@ -106,7 +106,7 @@ export const columns = columnHelper.columns([
                 </>
             )
         },
-        enableSorting: false
+        enableSorting: false,
     }),
     columnHelper.accessor("updatedDate", {
         header: ({ column }) => <SortableHeader column={column} title="Updated At" sorted={column.getIsSorted()}/>,

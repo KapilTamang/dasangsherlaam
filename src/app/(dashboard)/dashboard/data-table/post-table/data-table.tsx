@@ -32,7 +32,7 @@ import {
 import { features } from "./features"
 
 
-const PAGE_SIZES = [10, 20, 50] // minimum 10 rows per page
+const PAGE_SIZES = [10, 20, 30, 40, 50] // minimum 10 rows per page
 
 interface DataTableProps<TData extends Record<string, any>> {
     columns: ColumnDef<typeof features, TData, any>[]
