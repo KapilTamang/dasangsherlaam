@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import {
   createColumnHelper,
   sortFn_basic,
@@ -21,7 +22,6 @@ export type Blog = {
 }
 
 export type BlogActions = {
-  onView: (blog: Blog) => void
   onEdit: (blog: Blog) => void
   onDelete: (blog: Blog) => void
 }
@@ -71,7 +71,6 @@ const canSort = column.getCanSort()
 }
 
 export const getColumns = ({
-    onView,
     onEdit,
     onDelete,
     }: BlogActions) => columnHelper.columns([
@@ -81,8 +80,10 @@ export const getColumns = ({
         }),
         columnHelper.accessor("title", {
             header: ({ column }) => <SortableHeader column={column} title="Article" sorted={false}/>,
-            cell: ({getValue}) => {
-                return createExcerpt(getValue(), 60)
+            cell: ({row, getValue}) => {
+                const slug = row.original.slug
+
+                return <Link href={`/blogs/${slug}`} target='_blank' rel='noopener noreferrer'>{createExcerpt(getValue(), 60)}</Link>
             },
             enableSorting: false
         }),
@@ -160,19 +161,6 @@ export const getColumns = ({
                         variant="outline"
                         size="sm"
                         className="h-8 px-2"
-                        onClick={() => onView(blog)}
-                        aria-label="View article"
-                    >
-                        <Eye className="h-4 w-4" />
-                        <span className="sr-only md:not-sr-only">
-                            view
-                        </span>
-                    </Button>
-
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        className="h-8 px-2"
                         onClick={() => onEdit(blog)}
                         aria-label="Edit article"
                     >
@@ -183,7 +171,7 @@ export const getColumns = ({
                     </Button>
 
                     <Button
-                        variant="ghost"
+                        variant="outline"
                         size="sm"
                         className="h-8 px-2 text-destructive hover:text-destructive"
                         onClick={() => onDelete(blog)}

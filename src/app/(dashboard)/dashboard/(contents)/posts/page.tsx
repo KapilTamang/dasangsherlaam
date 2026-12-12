@@ -11,10 +11,6 @@ const data: Blog[] = blogs;
 
 export default function Post() {
     //Handlers for action buttons
-    const handleView = (blog: Blog) => {
-        window.open(`/blogs/${blog.slug}`, '_blank', 'noopener, noreferrer')
-    }
-
     const handleEdit = (blog: Blog) => {
         console.log("edit", blog)
     }
@@ -47,7 +43,6 @@ export default function Post() {
                             categoryFilterColumnId="category"
                             categoryFilterLabel="Categories"
                             statusFilterColumnId="status"
-                            onView={handleView}
                             onEdit={handleEdit}
                             onDelete={handleDelete}
                             />

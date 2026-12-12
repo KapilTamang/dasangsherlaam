@@ -46,7 +46,6 @@ interface DataTableProps extends BlogActions {
 
 export function DataTable<TData extends Record<string, any>>({
     data,
-    onView,
     onEdit,
     onDelete,
     categoryFilterColumnId,
@@ -58,11 +57,10 @@ export function DataTable<TData extends Record<string, any>>({
     const columns = React.useMemo(
         () =>
             getColumns({
-                onView,
                 onEdit,
                 onDelete,
         }),
-        [onView, onEdit, onDelete]
+        [onEdit, onDelete]
     )
 
     const table = useTable({
