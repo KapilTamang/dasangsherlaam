@@ -4,12 +4,25 @@ import Link from "next/link"
 import { Plus } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { DataTable } from "../../data-table/post-table/data-table"
-import {columns, type Blog } from "../../data-table/post-table/columns"
+import {type Blog } from "../../data-table/post-table/columns"
 import blogs from "@/data/blogs"
 
 const data: Blog[] = blogs;
 
 export default function Post() {
+    //Handlers for action buttons
+    const handleView = (blog: Blog) => {
+        window.open(`/blogs/${blog.slug}`, '_blank', 'noopener, noreferrer')
+    }
+
+    const handleEdit = (blog: Blog) => {
+        console.log("edit", blog)
+    }
+
+    const handleDelete = (blog: Blog) => {
+        console.log("delete", blog)
+    }
+
     return (
         <div className="dashboard-home">
 			<div className="flex flex-1 flex-col">
@@ -22,19 +35,21 @@ export default function Post() {
                                     manage and organize your content 
                                 </span>
                             </div>
-                            <div className="flex gap-2 justify-end">
-                                <Link href={`/dashboard/posts/create`} className={`${buttonVariants()}`}>
+                            <div className="flex gap-2">
+                                <Link href={`/dashboard/posts/create`} className={`capitalize ${buttonVariants()}`}>
                                     <Plus data-icon="inline-start" /> Create New Article
                                 </Link>
                             </div>
                         </div>
                         <section className="post-table bg-secondary p-4 md:p-6 rounded-xl">
                             <DataTable 
-                            columns={columns}
                             data={data}
                             categoryFilterColumnId="category"
                             categoryFilterLabel="Categories"
                             statusFilterColumnId="status"
+                            onView={handleView}
+                            onEdit={handleEdit}
+                            onDelete={handleDelete}
                             />
                         </section>
                     </div>

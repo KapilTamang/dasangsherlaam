@@ -90,7 +90,7 @@ export default function Blog() {
                                                             </div>
                                                             <div className="flex gap-2 items-center">
                                                                 <CalendarClock className="inline" size={20}/>
-                                                                {currentBlog.date.toDateString()}
+                                                                {currentBlog.publishedDate.toDateString()}
                                                             </div>
                                                         </div>
                                                     </div>

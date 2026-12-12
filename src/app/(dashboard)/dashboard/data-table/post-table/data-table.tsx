@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
-import { useTable, type ColumnDef } from "@tanstack/react-table"
+import { useTable} from "@tanstack/react-table"
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,7 +11,7 @@ import {
   Search,
 } from "lucide-react"
 
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button} from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -30,16 +29,15 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Tabs,TabsList, TabsTrigger, } from "@/components/ui/tabs"
-import { Plus } from "lucide-react"
 import { features } from "./features"
+import {Blog, BlogActions, getColumns} from './columns'
 
 
 const PAGE_SIZES = [10, 20, 30, 40, 50] // minimum 10 rows per page
 
-interface DataTableProps<TData extends Record<string, any>> {
-    columns: ColumnDef<typeof features, TData, any>[]
-    data: TData[]
-    /** Column id used by the dropdown filter (options are derived from data) */
+interface DataTableProps extends BlogActions {
+    data: Blog[]
+    /** Column id used by the dropdown filter (options are de?rived from data) */
     categoryFilterColumnId?: string
     categoryFilterLabel?: string
     statusFilterColumnId?: string
@@ -47,69 +45,85 @@ interface DataTableProps<TData extends Record<string, any>> {
 }
 
 export function DataTable<TData extends Record<string, any>>({
-    columns,
     data,
+    onView,
+    onEdit,
+    onDelete,
     categoryFilterColumnId,
     categoryFilterLabel,
     statusFilterColumnId,
     searchPlaceholder = "Search by title...",
-}: DataTableProps<TData>) {
+}: DataTableProps) {
 
-const table = useTable({
-    features,
-    columns,
-    data,
-    globalFilterFn: "includesString",
-    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
-})
+    const columns = React.useMemo(
+        () =>
+            getColumns({
+                onView,
+                onEdit,
+                onDelete,
+        }),
+        [onView, onEdit, onDelete]
+    )
 
-const { globalFilter, columnFilters, sorting, pagination } = table.state
+    const table = useTable({
+        features,
+        columns,
+        data,
+        globalFilterFn: "includesString",
+        initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
+    })
 
-// Unique category filter options built from the data
-const categoryFilterOptions = React.useMemo(() => {
-    if (!categoryFilterColumnId) return []
-        return Array.from
-        (new Set(
-            data.map((row) => String(row[categoryFilterColumnId]))))
+    const { globalFilter, columnFilters, sorting, pagination } = table.state
+
+    // Unique category filter options built from the data
+    const categoryFilterOptions = React.useMemo(() => {
+        return Array.from(
+            new Set(
+                data
+                    .map((row) => row.category)
+                    .filter(Boolean)
+                )
+            )
             .sort()
-            .map((value) => ({ label: value, value }
-                
-            ))
-}, [data, categoryFilterColumnId])
+            .map((value) => ({
+                label: value,
+                value,
+            }))
+        }, [data])
 
-const categoryFilterColumn = categoryFilterColumnId
-    ? table.getColumn(categoryFilterColumnId)
-    : undefined
+    const categoryFilterColumn = categoryFilterColumnId
+        ? table.getColumn(categoryFilterColumnId)
+        : undefined
 
-const categoryFilterValue = (categoryFilterColumn?.getFilterValue() as string) ?? "all"
+    const categoryFilterValue = (categoryFilterColumn?.getFilterValue() as string) ?? "all"
 
-// Unique status filter options built from data
-const statusFilterOptions = React.useMemo(() => {
-    if (!statusFilterColumnId) return []
-    return Array.from(
-        new Set(
-            data
-            .map((row) => String(row[statusFilterColumnId]))
-            .filter(Boolean)
-        )
-    ).sort()
-}, [data, statusFilterColumnId])
+    // Unique status filter options built from data
+    const statusFilterOptions = React.useMemo(() => {
+        if (!statusFilterColumnId) return []
+        return Array.from(
+            new Set(
+                data
+                .map((row) => row.status)
+                .filter(Boolean)
+            )
+        ).sort()
+    }, [data, statusFilterColumnId])
 
-const statusFilterColumn = statusFilterColumnId
-    ? table.getColumn(statusFilterColumnId)
-    : undefined
+    const statusFilterColumn = statusFilterColumnId
+        ? table.getColumn(statusFilterColumnId)
+        : undefined
 
-const statusFilterValue = (statusFilterColumn?.getFilterValue() as string) ?? "all"
+    const statusFilterValue = (statusFilterColumn?.getFilterValue() as string) ?? "all"
 
-const isDirty =
-    !!globalFilter ||
-    columnFilters.length > 0 ||
-    sorting.length > 0 ||
-    pagination.pageIndex !== 0 ||
-    pagination.pageSize !== 10
+    const isDirty =
+        !!globalFilter ||
+        columnFilters.length > 0 ||
+        sorting.length > 0 ||
+        pagination.pageIndex !== 0 ||
+        pagination.pageSize !== 10
 
-  const filteredCount = table.getFilteredRowModel().rows.length
-  const pageCount = table.getPageCount()
+    const filteredCount = table.getFilteredRowModel().rows.length
+    const pageCount = table.getPageCount()
 
     return (
         <div className="space-y-4 rounded-xl">
