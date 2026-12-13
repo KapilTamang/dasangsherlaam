@@ -163,7 +163,7 @@ export default function Post() {
                 <AlertDialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
                     <AlertDialogContent>
                         <AlertDialogHeader>
-                            <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
+                            <AlertDialogMedia className="bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary">
                                 <Pencil />
                             </AlertDialogMedia>
                             <AlertDialogTitle>Are you sure to edit this article?</AlertDialogTitle>
