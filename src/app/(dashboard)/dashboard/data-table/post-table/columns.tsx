@@ -5,7 +5,7 @@ import {
   createColumnHelper,
   sortFn_basic,
 } from "@tanstack/react-table"
-import { ArrowDown, ArrowUp, ArrowUpDown, Eye, Pencil, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Trash2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { features } from "./features"

@@ -25,7 +25,7 @@ import {
 
 import { Progress } from '@/components/ui/progress'
 
-import { Plus, Trash2, CircleDashed, Rss } from "lucide-react"
+import { Plus, Trash2, Pencil, CircleDashed, Rss } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { DataTable } from "../../data-table/post-table/data-table"
 import {type Blog } from "../../data-table/post-table/columns"
@@ -49,8 +49,11 @@ export default function Post() {
     //ProgressDialog state
     const [isProgressDialogOpen, setIsProgressDialogOpen] = React.useState<boolean>(false);
 
+    //Edit dialog state
+    const [isEditDialogOpen, setIsEditDialogOpen] = React.useState<boolean>(false)
+
     //Delete dialog state
-    const [isDeleteDialog, setIsDeleteDialog] = React.useState<boolean>(false)
+    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState<boolean>(false)
 
     //Selected blog state
     const [selectedBlog, setSelectedBlog] = React.useState<Blog>()
@@ -74,11 +77,12 @@ export default function Post() {
 
     //Handlers for action buttons
     const handleEdit = (blog: Blog) => {
-        router.push(`posts/edit/${blog.slug}`);
+        setIsEditDialogOpen(true)
+        setSelectedBlog(blog)
     }
 
     const handleDelete = (blog: Blog) => {
-        setIsDeleteDialog(true)
+        setIsDeleteDialogOpen(true)
         setSelectedBlog(blog)
     }
 
@@ -94,6 +98,12 @@ export default function Post() {
             setIsProgressDialogOpen(false);
             setSelectedBlog(undefined)
         }, 3000);
+    }
+
+    const performEdit = () => {
+        selectedBlog &&
+        router.push(`posts/edit/${selectedBlog.slug}`);
+        setSelectedBlog(undefined)
     }
 
     return (
@@ -149,9 +159,40 @@ export default function Post() {
                 </Dialog>
             }
             {
+                // Edit alert dialog
+                <AlertDialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
+                                <Pencil />
+                            </AlertDialogMedia>
+                            <AlertDialogTitle>Are you sure to edit this article?</AlertDialogTitle>
+                            <AlertDialogDescription className='w-full leading-5'>
+                                {
+                                    selectedBlog && 
+                                    <span className='flex gap-2'>
+                                        <span>
+                                            <Rss className="inline text-primary w-4 h-4"/> 
+                                        </span>
+                                        <span className="flex flex-col items-start gap-3">
+                                            <span className='text-md capitalize font-medium'>
+                                                {createExcerpt(selectedBlog.title, 80)}
+                                            </span>
+                                        </span>
+                                    </span>
+                                }                                
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={performEdit}>Edit</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+            }
+            {
                 // Delete alert dialog
-                isDeleteDialog && 
-                <AlertDialog open={isDeleteDialog} onOpenChange={setIsDeleteDialog}>
+                <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
                     <AlertDialogContent>
                         <AlertDialogHeader>
                             <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
@@ -175,7 +216,6 @@ export default function Post() {
                                         </span>
                                     </span>
                                 }
-                                
                             </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
