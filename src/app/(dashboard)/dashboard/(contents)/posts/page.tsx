@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from "next/link"
+import { useRouter } from 'next/navigation'
 import { 
     Dialog,
     DialogContent,
@@ -37,6 +38,8 @@ import { createExcerpt } from '@/lib/utils'
 const data: Blog[] = blogs;
 
 export default function Post() {
+    const router = useRouter();
+
     //Loading State
     const [isLoading, setIsLoading] = React.useState<boolean>(false)
 
@@ -71,7 +74,7 @@ export default function Post() {
 
     //Handlers for action buttons
     const handleEdit = (blog: Blog) => {
-        console.log("edit", blog)
+        router.push(`posts/edit/${blog.slug}`);
     }
 
     const handleDelete = (blog: Blog) => {
