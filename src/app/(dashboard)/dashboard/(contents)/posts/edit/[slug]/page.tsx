@@ -21,9 +21,9 @@ export default function EditPost() {
                                 <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6 lg:px-6">
                                     <div className="page-top flex justify-between items-center mb-4">
                                         <div className="page-top-title w-full flex flex-col gap-2">
-                                        <span className='text-[1.4rem] md:text-[1.5rem] text-foreground font-bold capitalize'>Edit Post</span>
+                                        <span className='text-[1.4rem] md:text-[1.5rem] text-foreground font-bold capitalize'>Edit Article</span>
                                         <span className="border-l-[1.5px] border-l-primary pl-2 text-sm text-muted-foreground capitalize">
-                                            edit your post 
+                                            edit your article here 
                                             </span>
                                         </div>
                                     </div>
