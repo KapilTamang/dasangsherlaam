@@ -1,6 +1,5 @@
 
-
-export default function EditPost() {
+export default function CreatePost() {
 
     return (
         <div className="post-edit">
