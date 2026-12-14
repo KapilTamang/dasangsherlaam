@@ -157,7 +157,7 @@
   }
  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground select-none;
     letter-spacing: var(--tracking-normal);
   }
 
