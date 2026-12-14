@@ -21,7 +21,7 @@ import CardColumnSkeleton from '@/components/shared/skeleton/card-column-skeleto
 import LikeButton from '@/components/shared/blog-engagement/like-button';
 import SocialShare from '@/components/shared/blog-engagement/social-share';
 import { CardRowSkeleton } from '@/components/shared/skeleton/card-row-skeleton';
-import Error from "@/app/not-found"
+import NotFound from "@/app/errors/404/page"
 
 export default function Blog() {
     //Retrieve slug from URL
@@ -219,7 +219,7 @@ export default function Blog() {
                 )
                 :
                 (
-                    <Error/>
+                    <NotFound/>
                 )
             }
         </>

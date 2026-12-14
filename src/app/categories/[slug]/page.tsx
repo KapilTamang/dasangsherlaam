@@ -15,7 +15,7 @@ import CardColumnSkeleton from '@/components/shared/skeleton/card-column-skeleto
 import { CardRowSkeleton } from '@/components/shared/skeleton/card-row-skeleton';
 import CardRow from '@/components/shared/card/card-row';
 import NewsletterPromoCard from '@/components/shared/card/card-newsletter-promo';
-import Error from "@/app/not-found";
+import NotFound from "@/app/errors/404/page";
 
 export default function Category() {
     const params = useParams();
@@ -179,7 +179,7 @@ export default function Category() {
                     </>
                 ):
                 (
-                    <Error/>
+                    <NotFound/>
                 )
             }
            
