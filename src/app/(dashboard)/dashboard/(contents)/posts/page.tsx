@@ -119,7 +119,7 @@ export default function Post() {
                                 </span>
                             </div>
                             <div className="flex gap-2">
-                                <Link href={`/dashboard/posts/create`} className={`py-5 capitalize ${buttonVariants()}`}>
+                                <Link href={`/dashboard/posts/create`} className={`capitalize ${buttonVariants()}`}>
                                     <Plus data-icon="inline-start" /> Create New Article
                                 </Link>
                             </div>
