@@ -1,7 +1,7 @@
 import Link  from 'next/link';
 import Image from 'next/image';
 import CategoryTag from '../category-tag';
-import { StringDecoder } from 'string_decoder';
+import { formatShortDate } from '@/lib/utils';
 
 interface cardItem {
     id: number;
@@ -48,7 +48,7 @@ export default function CardRow({data, type} : cardItemProps) {
                             </span>
                         </div>
                         <div className="card-footer-date">
-                            {data.publishedDate.toLocaleDateString()}
+                            {formatShortDate(data.publishedDate)}
                         </div>
                     </footer>
                 </div>

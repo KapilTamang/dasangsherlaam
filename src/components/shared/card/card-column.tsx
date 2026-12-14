@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CategoryTag from "../category-tag";
 import { CalendarClock, UserPen } from "lucide-react";
+import { formatShortDate } from "@/lib/utils";
 
 interface cardItem {
     id: number;
@@ -49,7 +50,7 @@ export default function Card({data, width}: cardItemProps) {
                     <footer className="card-footer flex gap-8 mt-2 text-[0.9rem] md:text-[1rem] md:text-muted-foreground">
                         <div className="card-footer-date flex items-center gap-1">
                             <CalendarClock size={20}/>
-                            {data.publishedDate.toLocaleDateString()}
+                            {formatShortDate(data.publishedDate)}
                         </div>
                         <div className="card-footer-author flex items-center gap-1">
                             <UserPen size={20}/> 

@@ -1,5 +1,6 @@
 import Link  from 'next/link';
 import CategoryTag from '../category-tag';
+import { formatShortDate } from '@/lib/utils';
 
 interface cardItem {
     id: number;
@@ -34,7 +35,7 @@ export default function CardText({data} : cardItemProps) {
                             by {data.author}
                     </div>
                         <div className="card-footer-date">
-                            {data.publishedDate.toLocaleDateString()}
+                            {formatShortDate(data.publishedDate)}
                         </div>
                     </footer>
                 </div>

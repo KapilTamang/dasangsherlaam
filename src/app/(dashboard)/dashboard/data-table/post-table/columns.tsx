@@ -9,7 +9,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Trash2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { features } from "./features"
-import { createExcerpt } from "@/lib/utils"
+import { formatShortDate, createExcerpt } from "@/lib/utils"
 
 export type Blog = {
     id: number
@@ -122,25 +122,15 @@ export const getColumns = ({
         }),
         columnHelper.accessor("updatedDate", {
             header: ({ column }) => <SortableHeader column={column} title="Updated At" sorted={column.getIsSorted()}/>,
-            cell: ({getValue}) => {
-                const date = new Date(getValue())
-                return date.toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                })
+            cell: ({getValue}) => { 
+                return formatShortDate(getValue())
             },
             sortFn: sortFn_basic,
         }),
         columnHelper.accessor("publishedDate", {
             header: ({ column }) => <SortableHeader column={column} title="Published At" sorted={column.getIsSorted()}/>,
-            cell: ({getValue}) => {
-                const date = new Date(getValue())
-                return date.toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                })
+            cell: ({getValue}) => { 
+                return formatShortDate(getValue())
             },
             sortFn: sortFn_basic,
         }),

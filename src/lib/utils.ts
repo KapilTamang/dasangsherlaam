@@ -67,6 +67,34 @@ export const formatNumber = (num: number): string => {
   return String(num);
 };
 
+/**
+ * Format date as DD MMM YYYY
+ */
+export function formatShortDate(
+  value: Date 
+): string {
+  return value.toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  })
+}
+
+/**
+ * Format date and time
+ */
+export function formatDateTime(
+  value: Date
+): string {
+  return value.toLocaleString("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+}
+
 // Function to shorten the text
 export function createExcerpt(text: string | null | undefined, maxLength = 80): string {
   if (!text) return "";

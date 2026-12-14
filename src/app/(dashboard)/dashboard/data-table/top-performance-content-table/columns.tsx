@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { features } from "./features"
-import { formatAnalyticsTime, formatNumber, createExcerpt } from "@/lib/utils"
+import { formatAnalyticsTime, formatNumber, createExcerpt, formatShortDate } from "@/lib/utils"
 
 export type Blog = {
     id: number
@@ -135,12 +135,7 @@ export const columns = columnHelper.columns([
     columnHelper.accessor("publishedDate", {
         header: ({ column }) => <SortableHeader column={column} title="Published At" sorted={column.getIsSorted()}/>,
         cell: ({getValue}) => {
-            const date = new Date(getValue())
-            return date.toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-            })
+            return formatShortDate(getValue())
         },
         sortFn: sortFn_basic,
     }),

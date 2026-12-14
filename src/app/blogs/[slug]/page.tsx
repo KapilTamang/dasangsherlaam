@@ -22,6 +22,7 @@ import LikeButton from '@/components/shared/blog-engagement/like-button';
 import SocialShare from '@/components/shared/blog-engagement/social-share';
 import { CardRowSkeleton } from '@/components/shared/skeleton/card-row-skeleton';
 import NotFound from "@/app/errors/404/page"
+import { formatShortDate } from '@/lib/utils';
 
 export default function Blog() {
     //Retrieve slug from URL
@@ -90,7 +91,7 @@ export default function Blog() {
                                                             </div>
                                                             <div className="flex gap-2 items-center">
                                                                 <CalendarClock className="inline" size={20}/>
-                                                                {currentBlog.publishedDate.toDateString()}
+                                                                {formatShortDate(currentBlog.publishedDate)}
                                                             </div>
                                                         </div>
                                                     </div>
