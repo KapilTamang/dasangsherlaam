@@ -9,7 +9,11 @@ export const postSchema = z.object({
 
   content: z
     .string()
-    .min(10, "Content must be at least 10 characters"),
+    .refine(
+        (value) =>
+        value.replace(/<[^>]*>/g, "").trim().length >= 10,
+        "Article content must contain at least 10 characters"
+  ),
 
   categoryId: z
     .string()

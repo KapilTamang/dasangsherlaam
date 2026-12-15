@@ -238,6 +238,8 @@ export function CreatePostForm() {
         });
 
         setImagePreview(null);
+        setPendingImage(null);
+        setImageResizerOpen(false);
 
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
@@ -447,7 +449,6 @@ export function CreatePostForm() {
                 <FieldSeparator />
                 {/* Form actions */}
                 <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-
                     {/* Reset */}
                     <Button
                         type="button"
@@ -459,54 +460,62 @@ export function CreatePostForm() {
                         <RotateCcw className="w-4 h-4 mr-2" />
                         Reset Form
                     </Button>
-
                     {/* Save draft and publish */}
                     <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-
                         <Button
                         type="button"
                         variant="outline"
                         className="w-full sm:w-auto"
                         disabled={isLoading || imageProcessing}
                         onClick={form.handleSubmit((values) =>
-                            handleSubmit(values, "draft")
-                        )}
-                        >
-                        {
-                            loadingStatus === "draft" ? (
-                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            ) : (
-                                <Save className="w-4 h-4 mr-2" />
-                            )
-                        }
-
+                                handleSubmit(values, "draft")
+                            )}
+                            >
+                            {
+                                loadingStatus === "draft" ? (
+                                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                ) : (
+                                    <Save className="w-4 h-4 mr-2" />
+                                )
+                            }
                             Save as Draft
                         </Button>
-
                         <Button
                         type="button"
                         variant="default"
                         className="w-full sm:w-auto capitalize"
                         disabled={isLoading || imageProcessing}
                         onClick={form.handleSubmit((values) =>
-                            handleSubmit(values, "published")
-                        )}
-                        >
-                        {
-                            loadingStatus === "published" ? (
-                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            ) : (
-                                <Send className="w-4 h-4 mr-2" />
-                            )
-                        }
-
+                                handleSubmit(values, "published")
+                            )}
+                            >
+                            {
+                                loadingStatus === "published" ? (
+                                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                ) : (
+                                    <Send className="w-4 h-4 mr-2" />
+                                )
+                            }
                             Publish
                         </Button>
-
                     </div>
                 </div>
-
             </FieldGroup>
+            {/* Image resizer component */}
+            <ImageResizer
+            open={imageResizerOpen}
+            image={pendingImage}
+            onOpenChange={setImageResizerOpen}
+            onApply={(resizedImage) => {
+                form.setValue("image", resizedImage, {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                });
+                setImagePreview(URL.createObjectURL(resizedImage));
+                setPendingImage(null);
+                form.clearErrors("image");
+            }}
+            />
         </form>
     );
 }
