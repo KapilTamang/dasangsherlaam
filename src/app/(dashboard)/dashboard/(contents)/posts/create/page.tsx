@@ -1,6 +1,7 @@
 
-export default function CreatePost() {
+import { CreatePostForm } from "@/app/(dashboard)/features/post/create-post/create-post-form"
 
+export default function CreatePost() {
     return (
         <div className="post-edit">
             <div className="flex flex-1 flex-col">
@@ -10,12 +11,12 @@ export default function CreatePost() {
                             <div className="page-top-title w-full flex flex-col gap-2">
                             <span className='text-[1.4rem] md:text-[1.5rem] text-foreground font-bold capitalize'>Create Article</span>
                             <span className="border-l-[1.5px] border-l-primary pl-2 text-sm text-muted-foreground capitalize">
-                                Create new article and publish 
+                                Create article, save as draft or publish it 
                             </span>
                             </div>
                         </div>
                         <div>
-
+                            <CreatePostForm/>
                         </div>
                     </div>   
                 </div>
