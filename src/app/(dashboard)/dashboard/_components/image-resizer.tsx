@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -39,30 +40,42 @@ export function ImageResizer({
     onOpenChange,
     onApply,
 }: ImageResizerProps) {
-    const [imageUrl, setImageUrl] = React.useState("");
+    const [imageUrl, setImageUrl] = React.useState<string | null>(null);
+
     const [crop, setCrop] = React.useState({ x: 0, y: 0 });
     const [zoom, setZoom] = React.useState(1);
-    const [croppedArea, setCroppedArea] =
-    React.useState<Area | null>(null);
+
+    const [croppedArea, setCroppedArea] = React.useState<Area | null>(null);
 
     const [isProcessing, setIsProcessing] = React.useState(false);
 
+    // Generate image URL whenever selected file changes
     React.useEffect(() => {
         if (!image || !open) {
-            setImageUrl("");
+            setImageUrl(null);
+            setCroppedArea(null);
             return;
         }
 
-        const url = URL.createObjectURL(image);
-        setImageUrl(url);
+        const objectUrl = URL.createObjectURL(image);
 
-        return () => URL.revokeObjectURL(url);
+        setImageUrl(objectUrl);
+
+        // Reset crop when selecting another image
+        setCrop({ x: 0, y: 0 });
+        setZoom(1);
+        setCroppedArea(null);
+
+        return () => {
+            URL.revokeObjectURL(objectUrl);
+        };
     }, [image, open]);
 
     const handleCropComplete = React.useCallback(
         (_area: Area, areaPixels: Area) => {
             setCroppedArea(areaPixels);
-        },[]
+           },
+        []
     );
 
     const handleReset = () => {
@@ -95,8 +108,6 @@ export function ImageResizer({
         }
     };
 
-    if (!image) return null;
-
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-2xl">
@@ -106,34 +117,36 @@ export function ImageResizer({
                         Resize Article Image
                     </DialogTitle>
                     <DialogDescription>
-                        Drag the image to adjust its position and use zoom
-                        to frame your article cover.
+                        Drag and zoom your image to adjust its position.
                     </DialogDescription>
                 </DialogHeader>
-                {/* Crop area */}
-                <div className="relative w-full h-87.5overflow-hidden rounded-lg bg-black">
-                    {
-                        imageUrl && (
-                            <Cropper
-                            image={imageUrl}
-                            crop={crop}
-                            zoom={zoom}
-                            aspect={16 / 9}
-                            onCropChange={setCrop}
-                            onZoomChange={setZoom}
-                            onCropComplete={handleCropComplete}
-                            restrictPosition
-                            />
-                        )
-                    }
+                {/* Image cropper */}
+                <div className="relative w-full h-87.5 overflow-hidden rounded-lg bg-black">
+                    {!imageUrl && (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                        <Loader2 className="w-8 h-8 animate-spin text-white" />
+                        </div>
+                    )}
+
+                    {imageUrl && (
+                        <Cropper
+                        key={imageUrl}
+                        image={imageUrl}
+                        crop={crop}
+                        zoom={zoom}
+                        aspect={16 / 9}
+                        onCropChange={setCrop}
+                        onZoomChange={setZoom}
+                        onCropComplete={handleCropComplete}
+                        restrictPosition
+                        showGrid
+                        />
+                    )}
                 </div>
-                {/* Zoom controls */}
+                {/* Zoom */}
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium flex items-center gap-2">
-                            <ZoomOut className="w-4 h-4" />
-                            Zoom
-                        </span>
+                        <span className="text-sm font-medium">Zoom</span>
                         <span className="text-sm text-muted-foreground">
                             {zoom.toFixed(1)}x
                         </span>
@@ -151,7 +164,7 @@ export function ImageResizer({
                     </div>
                 </div>
                 <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>Output: 1600 × 900px</span>
+                    <span>1600 × 900px</span>
                     <span>16:9 aspect ratio</span>
                 </div>
                 <DialogFooter>
@@ -167,13 +180,13 @@ export function ImageResizer({
                     <Button
                         type="button"
                         onClick={handleApply}
-                        disabled={!croppedArea || isProcessing}
+                        disabled={!imageUrl || !croppedArea || isProcessing}
                     >
                         {
                             isProcessing ? 
                             (
                                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            ) : 
+                            ) :
                             (
                                 <Check className="w-4 h-4 mr-2" />
                             )

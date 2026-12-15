@@ -219,8 +219,9 @@ export function CreatePostForm() {
     // Remove selected image
     const removeImage = () => {
         form.resetField("image");
-
         setImagePreview(null);
+        setPendingImage(null);
+        setImageResizerOpen(false);
 
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
@@ -426,7 +427,7 @@ export function CreatePostForm() {
                                 if (!file) return;
 
                                 if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-                                        form.setError("image", {
+                                    form.setError("image", {
                                         message: "Only JPG, PNG and WEBP are allowed",
                                     });
                                     event.target.value = "";
