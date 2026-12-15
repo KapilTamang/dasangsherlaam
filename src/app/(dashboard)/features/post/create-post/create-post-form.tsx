@@ -49,6 +49,9 @@ import {
   Loader2,
 } from "lucide-react";
 
+import { ImageResizer } from "@/app/(dashboard)/dashboard/_components/image-resizer";
+import { TextEditor } from "@/app/(dashboard)/dashboard/_components/text-editor";
+
 import {toast} from "sonner"
 
 import categories from "@/data/category";
@@ -60,14 +63,14 @@ async function resizeImage(
     maxWidth = 1600,
     maxHeight = 1200,
     quality = 0.85
-    ): Promise<File> {
+): Promise<File> {
     const bitmap = await createImageBitmap(file);
 
     const scale = Math.min(
         1,
         maxWidth / bitmap.width,
         maxHeight / bitmap.height
-);
+    );
 
 const width = Math.round(bitmap.width * scale);
 const height = Math.round(bitmap.height * scale);
@@ -107,6 +110,7 @@ return new File([blob], fileName, {
 
 export function CreatePostForm() {
     const [isLoading, setIsLoading] = React.useState(false);
+
     const [loadingStatus, setLoadingStatus] = React.useState<"draft" | "published" | null>(null);
 
     const [imagePreview, setImagePreview] = React.useState<string | null>(null);
@@ -114,6 +118,10 @@ export function CreatePostForm() {
     const [imageProcessing, setImageProcessing] = React.useState(false);
 
     const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+    const [pendingImage, setPendingImage] = React.useState<File | null>(null);
+
+    const [imageResizerOpen, setImageResizerOpen] = React.useState(false);
 
     const form = useForm<PostFormValues>({
         resolver: zodResolver(postSchema),
@@ -330,19 +338,16 @@ export function CreatePostForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                     <Field>
-                        <FieldLabel htmlFor={field.name}>
-                            Article Content
-                        </FieldLabel>
-
-                        <Textarea
-                            {...field}
-                            id={field.name}
-                            placeholder="Write your content here..."
-                            className="min-h-62.6 resize-y"
-                            aria-invalid={fieldState.invalid}
+                        <FieldLabel>Article Content</FieldLabel>
+                        <TextEditor
+                            value={field.value}
+                            onChange={field.onChange}
                             disabled={isLoading}
                         />
-
+                        <FieldDescription>
+                            Format your article using headings, lists, links,
+                            and text formatting.
+                        </FieldDescription>
                         <FieldError>
                             {fieldState.error?.message}
                         </FieldError>
@@ -362,46 +367,46 @@ export function CreatePostForm() {
                             <div className="relative w-full">
                                 <img
                                     src={imagePreview}
-                                    alt="Article cover preview"
-                                    className="w-full h-56 object-cover rounded-lg border"
+                                    alt="Article cover"
+                                    className="w-full aspect-video object-cover rounded-lg border"
                                 />
-
-                                <Button
+                                <div className="absolute top-2 right-2 flex gap-2">
+                                    <Button
+                                    type="button"
+                                    variant="secondary"
+                                    size="sm"
+                                    onClick={() => setImageResizerOpen(true)}
+                                    disabled={isLoading}
+                                    >
+                                        <ImagePlus className="w-4 h-4 mr-1" />
+                                        Crop
+                                    </Button>
+                                    <Button
                                     type="button"
                                     variant="destructive"
                                     size="icon"
-                                    className="absolute top-2 right-2"
                                     onClick={removeImage}
                                     disabled={isLoading}
-                                >
-                                    <X className="w-4 h-4" />
-                                </Button>
+                                    >
+                                        <X className="w-4 h-4" />
+                                    </Button>
+                                </div>
                             </div>
                         ) : (
                             <div
                             onClick={() => fileInputRef.current?.click()}
                             className="flex flex-col items-center justify-center gap-3 w-full min-h-48 border-2 border-dashed rounded-lg cursor-pointer hover:border-primary hover:bg-accent/50 duration-300"
                             >
-                                <div className="p-3 bg-accent rounded-full">
-                                    <ImagePlus className="w-7 h-7 text-primary" />
-                                </div>
-
-                                <div className="space-y-1">
-                                    <p className="text-center font-semibold text-sm">
+                                <ImagePlus className="w-8 h-8 text-primary" />
+                                <div className="text-center">
+                                    <p className="font-semibold text-sm">
                                         Upload article image
                                     </p>
-
                                     <p className="text-xs text-muted-foreground">
-                                        JPG, PNG or WEBP (Max 5MB after resizing)
+                                        JPG, PNG or WEBP
                                     </p>
                                 </div>
-
-                                <Button
-                                    type="button"
-                                    variant="secondary"
-                                    size="sm"
-                                    tabIndex={-1}
-                                >
+                                <Button type="button" variant="secondary" size="sm" tabIndex={-1}>
                                     <Upload className="w-4 h-4 mr-2" />
                                     Browse Image
                                 </Button>
@@ -410,34 +415,36 @@ export function CreatePostForm() {
                         <input
                             ref={fileInputRef}
                             type="file"
-                            accept="image/png,image/jpeg,image/webp"
+                            accept="image/jpeg,image/png,image/webp"
                             className="hidden"
-                            onChange={handleImageChange}
-                            disabled={isLoading || imageProcessing}
+                            disabled={isLoading}
+                            onChange={(event) => {
+                                const file = event.target.files?.[0];
+
+                                if (!file) return;
+
+                                if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                                        form.setError("image", {
+                                        message: "Only JPG, PNG and WEBP are allowed",
+                                    });
+                                    event.target.value = "";
+                                    return;
+                                }
+
+                                setPendingImage(file);
+                                setImageResizerOpen(true);
+                            }}
                         />
-
-                        {
-                            imageProcessing && (
-                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                    <Loader2 className="w-4 h-4 animate-spin" />
-                                    Resizing and optimizing image...
-                                </div>
-                            )
-                        }
-
                         <FieldDescription>
-                            Image will be resized to a maximum of 1600 × 1200 pixels and converted to WebP.
+                            Recommended aspect ratio: 16:9.
                         </FieldDescription>
-
                         <FieldError>
                             {fieldState.error?.message}
                         </FieldError>
                     </Field>
                 )}
                 />
-
                 <FieldSeparator />
-
                 {/* Form actions */}
                 <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
 

@@ -33,7 +33,7 @@ type TextEditorProps = {
     disabled?: boolean;
 };
 
-export function RichTextEditor({
+export function TextEditor({
     value,
     onChange,
     disabled = false,
