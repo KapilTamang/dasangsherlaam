@@ -430,10 +430,10 @@ export function CreatePostForm() {
                                     form.setError("image", {
                                         message: "Only JPG, PNG and WEBP are allowed",
                                     });
+
                                     event.target.value = "";
                                     return;
                                 }
-
                                 setPendingImage(file);
                                 setImageResizerOpen(true);
                             }}
@@ -503,7 +503,7 @@ export function CreatePostForm() {
                 </div>
             </FieldGroup>
             {/* Image resizer component */}
-            <ImageResizer
+           <ImageResizer
             open={imageResizerOpen}
             image={pendingImage}
             onOpenChange={setImageResizerOpen}
@@ -512,8 +512,12 @@ export function CreatePostForm() {
                     shouldValidate: true,
                     shouldDirty: true,
                 });
+
                 setImagePreview(URL.createObjectURL(resizedImage));
+
                 setPendingImage(null);
+                setImageResizerOpen(false);
+
                 form.clearErrors("image");
             }}
             />
