@@ -105,8 +105,6 @@ return new File([blob], fileName, {
 export function CreatePostForm() {
     const [isLoading, setIsLoading] = React.useState(false);
 
-    const [loadingStatus, setLoadingStatus] = React.useState<"draft" | "published" | null>(null);
-
     const [imagePreview, setImagePreview] = React.useState<string | null>(null);
 
     const [imageProcessing, setImageProcessing] = React.useState(false);
@@ -131,7 +129,6 @@ export function CreatePostForm() {
   // Create or save post
     const handleSubmit = async (values: PostFormValues, status: "draft" | "published") => {
         setIsLoading(true);
-        setLoadingStatus(status);
 
         try {
             const formData = new FormData();
@@ -163,50 +160,6 @@ export function CreatePostForm() {
         } 
         finally {
             setIsLoading(false);
-            setLoadingStatus(status);
-        }
-    };
-
-    // Image selection and resizing
-    const handleImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-
-        if (!file) return;
-
-        const allowedTypes = [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-        ];
-
-        if (!allowedTypes.includes(file.type)) {
-            form.setError("image", {
-                message: "Only JPG, PNG and WEBP images are allowed",
-            });
-            event.target.value = "";
-            return;
-        }
-
-        setImageProcessing(true);
-        form.clearErrors("image");
-
-        try {
-            const resizedFile = await resizeImage(file);
-
-            form.setValue("image", resizedFile, {
-                shouldValidate: true,
-                shouldDirty: true,
-            });
-
-            setImagePreview(URL.createObjectURL(resizedFile));
-
-        } catch (error) {
-            form.setError("image", {
-                message: "Unable to process image. Please try another image.",
-            });
-            console.error(error);
-        } finally {
-            setImageProcessing(false);
         }
     };
 
@@ -337,7 +290,7 @@ export function CreatePostForm() {
                     <Field>
                         <FieldLabel>Article Content</FieldLabel>
                         <TextEditor
-                            value={field.value}
+                            value={field.value ?? ""}
                             onChange={field.onChange}
                             disabled={isLoading}
                         />
@@ -462,17 +415,14 @@ export function CreatePostForm() {
                         variant="outline"
                         className="w-full sm:w-auto"
                         disabled={isLoading || imageProcessing}
-                        onClick={form.handleSubmit((values) =>
-                                handleSubmit(values, "draft")
+                        onClick={
+                            form.handleSubmit(
+                                (values) => {
+                                    handleSubmit(values, "draft")
+                                }
                             )}
-                            >
-                            {
-                                loadingStatus === "draft" ? (
-                                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                ) : (
-                                    <Save className="w-4 h-4 mr-2" />
-                                )
-                            }
+                        >
+                            <Save className="w-4 h-4 mr-2" />
                             Save as Draft
                         </Button>
                         <Button
@@ -480,17 +430,14 @@ export function CreatePostForm() {
                         variant="default"
                         className="w-full sm:w-auto capitalize"
                         disabled={isLoading || imageProcessing}
-                        onClick={form.handleSubmit((values) =>
-                                handleSubmit(values, "published")
+                        onClick={
+                            form.handleSubmit(
+                                (values) => {
+                                    handleSubmit(values, "published");
+                                }
                             )}
-                            >
-                            {
-                                loadingStatus === "published" ? (
-                                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                ) : (
-                                    <Send className="w-4 h-4 mr-2" />
-                                )
-                            }
+                        >
+                            <Send className="w-4 h-4 mr-2" />
                             Publish
                         </Button>
                     </div>
@@ -508,7 +455,7 @@ export function CreatePostForm() {
                 });
 
                 setImagePreview(URL.createObjectURL(resizedImage));
-                
+
                 setImageResizerOpen(false);
 
                 form.clearErrors("image");

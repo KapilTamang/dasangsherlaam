@@ -1,5 +1,5 @@
 
-"use server";
+"use client";
 
 import { postSchema } from "./schema";
 import { z } from "zod";

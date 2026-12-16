@@ -50,9 +50,10 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
                 types: ["heading", "paragraph"],
             }),
         ],
-        content: value,
+        content: value || "<p></p>",
         onUpdate: ({ editor }) => {
-            onChange(editor.getHTML());
+            const plainText = editor.getText().trim();
+            onChange(plainText.length === 0 ? "" : editor.getHTML());
         },
         editorProps: {
             attributes: {
@@ -60,10 +61,21 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
             },
         },
     });
-
+    
     React.useEffect(() => {
-        if (editor && editor.getHTML() !== value) {
-            editor.commands.setContent(value || "");
+        if (!editor) return;
+
+        const currentContent = editor.getHTML();
+        const isEditorEmpty = editor.getText().trim().length === 0;
+        const isValueEmpty = !value || value.trim() === "";
+
+        if (isEditorEmpty && isValueEmpty) return;
+
+        if (currentContent !== value) {
+            editor.commands.setContent(
+                value || "<p></p>",
+                { emitUpdate: false }
+            );
         }
     }, [editor, value]);
 
