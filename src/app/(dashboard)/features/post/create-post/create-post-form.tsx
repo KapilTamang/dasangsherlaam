@@ -34,7 +34,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -58,12 +57,7 @@ import categories from "@/data/category";
 
 
 // Resize image before uploading
-async function resizeImage(
-    file: File,
-    maxWidth = 1600,
-    maxHeight = 1200,
-    quality = 0.85
-): Promise<File> {
+async function resizeImage(file: File, maxWidth = 1600, maxHeight = 1200, quality = 0.85): Promise<File> {
     const bitmap = await createImageBitmap(file);
 
     const scale = Math.min(
@@ -72,35 +66,35 @@ async function resizeImage(
         maxHeight / bitmap.height
     );
 
-const width = Math.round(bitmap.width * scale);
-const height = Math.round(bitmap.height * scale);
+    const width = Math.round(bitmap.width * scale);
+    const height = Math.round(bitmap.height * scale);
 
-const canvas = document.createElement("canvas");
-canvas.width = width;
-canvas.height = height;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
 
-const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
 
-if (!context) {
+    if (!context) {
+        bitmap.close();
+        throw new Error("Unable to resize image");
+    }
+
+    context.drawImage(bitmap, 0, 0, width, height);
     bitmap.close();
-    throw new Error("Unable to resize image");
-}
 
-context.drawImage(bitmap, 0, 0, width, height);
-bitmap.close();
+    const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+            (result) => {
+                if (result) resolve(result);
+                else reject(new Error("Image compression failed"));
+            },
+            "image/webp",
+            quality
+        );
+    });
 
-const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-        (result) => {
-            if (result) resolve(result);
-            else reject(new Error("Image compression failed"));
-        },
-        "image/webp",
-        quality
-    );
-});
-
-const fileName = file.name.replace(/\.[^/.]+$/, "") + ".webp";
+    const fileName = file.name.replace(/\.[^/.]+$/, "") + ".webp";
 
 return new File([blob], fileName, {
     type: "image/webp",
@@ -259,7 +253,7 @@ export function CreatePostForm() {
     return (
         <form
         onSubmit={(e) => e.preventDefault()}
-        className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-secondary/40 rounded-xl shadow-sm"
+        className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-secondary/50 rounded-xl shadow-sm"
         >
             <FieldGroup>
 
@@ -514,8 +508,7 @@ export function CreatePostForm() {
                 });
 
                 setImagePreview(URL.createObjectURL(resizedImage));
-
-                setPendingImage(null);
+                
                 setImageResizerOpen(false);
 
                 form.clearErrors("image");

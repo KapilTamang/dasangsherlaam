@@ -33,11 +33,7 @@ type TextEditorProps = {
     disabled?: boolean;
 };
 
-export function TextEditor({
-    value,
-    onChange,
-    disabled = false,
-}: TextEditorProps) {
+export function TextEditor({value, onChange, disabled = false,}: TextEditorProps) {
     const editor = useEditor({
         immediatelyRender: false,
         editable: !disabled,

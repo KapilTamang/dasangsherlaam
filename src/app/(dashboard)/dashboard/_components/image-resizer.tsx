@@ -34,12 +34,7 @@ type ImageResizerProps = {
     onApply: (file: File) => void;
 };
 
-export function ImageResizer({
-    open,
-    image,
-    onOpenChange,
-    onApply,
-}: ImageResizerProps) {
+export function ImageResizer({open, image, onOpenChange, onApply,}: ImageResizerProps) {
     const [imageUrl, setImageUrl] = React.useState<string | null>(null);
 
     const [crop, setCrop] = React.useState({ x: 0, y: 0 });
@@ -124,7 +119,7 @@ export function ImageResizer({
                 <div className="relative w-full h-87.5 overflow-hidden rounded-lg bg-black">
                     {!imageUrl && (
                         <div className="absolute inset-0 flex items-center justify-center">
-                        <Loader2 className="w-8 h-8 animate-spin text-white" />
+                            <Loader2 className="w-8 h-8 animate-spin text-white" />
                         </div>
                     )}
 

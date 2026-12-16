@@ -4,16 +4,16 @@
 import { postSchema } from "./schema";
 import { z } from "zod";
 
-export type PostActionState = {
+export type PostActionResponse = {
   success: boolean;
   message: string;
   errors?: Record<string, string[]>;
 };
 
 export async function createPost(
-  _prevState: PostActionState,
+  _prevState: PostActionResponse,
   formData: FormData
-): Promise<PostActionState> {
+): Promise<PostActionResponse> {
   try {
     const rawData = {
       title: formData.get("title"),
