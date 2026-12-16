@@ -32,9 +32,13 @@ type ImageResizerProps = {
     image: File | null;
     onOpenChange: (open: boolean) => void;
     onApply: (file: File) => void;
+    ratioWidth: number;
+    ratioHeight: number;
+    outputWidth: number;
+    outputHeight: number;
 };
 
-export function ImageResizer({open, image, onOpenChange, onApply,}: ImageResizerProps) {
+export function ImageResizer({open, image, onOpenChange, onApply, ratioWidth, ratioHeight, outputHeight, outputWidth}: ImageResizerProps) {
     const [imageUrl, setImageUrl] = React.useState<string | null>(null);
 
     const [crop, setCrop] = React.useState({ x: 0, y: 0 });
@@ -86,8 +90,8 @@ export function ImageResizer({open, image, onOpenChange, onApply,}: ImageResizer
         try {
             const resizedImage = await resizeImage(image, {
                 crop: croppedArea,
-                outputWidth: 1600,
-                outputHeight: 900,
+                outputWidth: outputWidth,
+                outputHeight: outputHeight,
                 quality: 0.85,
                 format: "image/webp",
             });
@@ -129,7 +133,7 @@ export function ImageResizer({open, image, onOpenChange, onApply,}: ImageResizer
                         image={imageUrl}
                         crop={crop}
                         zoom={zoom}
-                        aspect={16 / 9}
+                        aspect={ratioWidth/ratioHeight}
                         onCropChange={setCrop}
                         onZoomChange={setZoom}
                         onCropComplete={handleCropComplete}
@@ -159,8 +163,8 @@ export function ImageResizer({open, image, onOpenChange, onApply,}: ImageResizer
                     </div>
                 </div>
                 <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>1600 × 900px</span>
-                    <span>16:9 aspect ratio</span>
+                    <span>{outputWidth}x{outputHeight} px</span>
+                    <span>{ratioWidth}:{ratioHeight} aspect ratio</span>
                 </div>
                 <DialogFooter>
                     <Button

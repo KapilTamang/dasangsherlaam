@@ -8,20 +8,28 @@ export type CropArea = {
 
 export type ResizeImageOptions = {
   crop: CropArea;
-  outputWidth?: number;
-  outputHeight?: number;
-  quality?: number;
+  outputWidth: number;
+  outputHeight: number;
+  quality: number;
   format?: "image/webp" | "image/jpeg" | "image/png";
 };
 
 export async function resizeImage(image: File, options: ResizeImageOptions): Promise<File> {
     const {
         crop,
-        outputWidth = 1600,
-        outputHeight = 900,
-        quality = 0.85,
+        outputWidth,
+        outputHeight,
+        quality,
         format = "image/webp",
     } = options;
+
+    if (outputWidth <= 0 || outputHeight <= 0) {
+    throw new Error("Output dimensions must be greater than zero");
+    }
+
+    if (crop.width <= 0 || crop.height <= 0) {
+        throw new Error("Invalid crop dimensions");
+    }
 
     const bitmap = await createImageBitmap(image);
 

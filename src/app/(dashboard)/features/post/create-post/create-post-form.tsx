@@ -45,7 +45,6 @@ import {
   X,
   RotateCcw,
   Save,
-  Loader2,
 } from "lucide-react";
 
 import { ImageResizer } from "@/app/(dashboard)/dashboard/_components/image-resizer";
@@ -55,54 +54,20 @@ import {toast} from "sonner"
 
 import categories from "@/data/category";
 
+export function CreatePostForm() {
+    // Image crop ratio for post image
+    const ratioWidth = 1;
+    const ratioHeight = 1;
 
-// Resize image before uploading
-async function resizeImage(file: File, maxWidth = 1600, maxHeight = 1200, quality = 0.85): Promise<File> {
-    const bitmap = await createImageBitmap(file);
+    // Output image dimensions
+    const outputWidth = 600
 
-    const scale = Math.min(
-        1,
-        maxWidth / bitmap.width,
-        maxHeight / bitmap.height
+    // Calculate output height based on selected ratio
+    const outputHeight = Math.round(
+        outputWidth * (ratioHeight / ratioWidth)
     );
 
-    const width = Math.round(bitmap.width * scale);
-    const height = Math.round(bitmap.height * scale);
 
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-
-    const context = canvas.getContext("2d");
-
-    if (!context) {
-        bitmap.close();
-        throw new Error("Unable to resize image");
-    }
-
-    context.drawImage(bitmap, 0, 0, width, height);
-    bitmap.close();
-
-    const blob = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob(
-            (result) => {
-                if (result) resolve(result);
-                else reject(new Error("Image compression failed"));
-            },
-            "image/webp",
-            quality
-        );
-    });
-
-    const fileName = file.name.replace(/\.[^/.]+$/, "") + ".webp";
-
-return new File([blob], fileName, {
-    type: "image/webp",
-    lastModified: Date.now(),
-});
-}
-
-export function CreatePostForm() {
     const [isLoading, setIsLoading] = React.useState(false);
 
     const [imagePreview, setImagePreview] = React.useState<string | null>(null);
@@ -157,8 +122,7 @@ export function CreatePostForm() {
            
         } catch (error) {
             toast.error("Create post error:");
-        } 
-        finally {
+        } finally {
             setIsLoading(false);
         }
     };
@@ -386,7 +350,7 @@ export function CreatePostForm() {
                             }}
                         />
                         <FieldDescription>
-                            Recommended aspect ratio: 16:9.
+                            Recommended aspect ratio: {ratioWidth}:{ratioHeight}
                         </FieldDescription>
                         <FieldError>
                             {fieldState.error?.message}
@@ -447,6 +411,10 @@ export function CreatePostForm() {
            <ImageResizer
             open={imageResizerOpen}
             image={pendingImage}
+            ratioWidth={ratioWidth}
+            ratioHeight={ratioHeight}
+            outputWidth={outputWidth}
+            outputHeight={outputHeight}
             onOpenChange={setImageResizerOpen}
             onApply={(resizedImage) => {
                 form.setValue("image", resizedImage, {
