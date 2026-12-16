@@ -56,11 +56,11 @@ import categories from "@/data/category";
 
 export function CreatePostForm() {
     // Image crop ratio for post image
-    const ratioWidth = 1;
-    const ratioHeight = 1;
+    const ratioWidth = 7;
+    const ratioHeight = 5;
 
     // Output image dimensions
-    const outputWidth = 600
+    const outputWidth = 1600
 
     // Calculate output height based on selected ratio
     const outputHeight = Math.round(
