@@ -106,3 +106,14 @@ export function createExcerpt(text: string | null | undefined, maxLength = 80): 
   
   return (lastSpaceIndex > 0 ? trimmed.slice(0, lastSpaceIndex) : trimmed) + "...";
 }
+
+//Calculate article read time
+export function calculateReadTime(content: string): number {
+  const plainText = content.replace(/<[^>]*>/g, " ").trim();
+
+  const wordCount = plainText
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  return Math.max(1, Math.ceil(wordCount / 200));
+}
