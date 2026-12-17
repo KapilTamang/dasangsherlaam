@@ -1,7 +1,10 @@
 import Link  from 'next/link';
 import Image from 'next/image';
 import CategoryTag from '../category-tag';
-import { formatShortDate } from '@/lib/utils';
+
+import { Clock } from 'lucide-react';
+
+import { calculateReadTime, formatShortDate } from '@/lib/utils';
 
 interface cardItem {
     id: number;
@@ -37,13 +40,17 @@ export default function CardRow({data, type} : cardItemProps) {
                         <div className="category-tag block md:hidden">
                             <CategoryTag title={data.category}/>
                         </div>
-                        <h1 className="underline md:no-underline md:group-hover:underline text-[1.1rem] md:text-[1rem] leading-7 md:leading-6 capitalize duration-300">
+                        <h1 className="underline md:no-underline md:group-hover:underline text-[1rem] md:text-[0.9rem] leading-6 md:leading-5 capitalize duration-300">
                             {data.title}
                         </h1>
+                        <div className="read-time flex items-center gap-1 text-sm font-normal mt-1.5">
+                            <Clock size={14}/>
+                            {calculateReadTime(data.content)} min read
+                        </div>
                     </header>
-                    <footer className="card-footer flex flex-col gap-2 md:text-muted-foreground text-[0.9rem]">
+                    <footer className="card-footer flex flex-col gap-2 md:text-muted-foreground text-sm">
                         <div className="category-tag hidden md:block">
-                            <span className="bg-primary text-card-featured-foreground px-2 py-1 text-[0.8rem] capitalize">
+                            <span className="bg-primary text-card-featured-foreground px-2 py-1 text-xs capitalize">
                                 {data.category}
                             </span>
                         </div>

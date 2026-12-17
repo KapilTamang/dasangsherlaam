@@ -10,7 +10,7 @@ import blogs from "@/data/blogs";
 import categories from "@/data/category";
 import Footer from '@/components/shared/footer';
 import CategoryTag from "@/components/shared/category-tag";
-import { CalendarClock, UserPen } from 'lucide-react';
+import { CalendarClock, UserPen, Clock } from 'lucide-react';
 import SectionTitle from "@/components/ui/section-title";
 import CardRow from "@/components/shared/card/card-row";
 import  Card from '@/components/shared/card/card-column';
@@ -22,7 +22,7 @@ import LikeButton from '@/components/shared/blog-engagement/like-button';
 import SocialShare from '@/components/shared/blog-engagement/social-share';
 import { CardRowSkeleton } from '@/components/shared/skeleton/card-row-skeleton';
 import NotFound from "@/app/errors/404/page"
-import { formatShortDate } from '@/lib/utils';
+import { calculateReadTime, formatShortDate } from '@/lib/utils';
 
 export default function Blog() {
     //Retrieve slug from URL
@@ -84,7 +84,7 @@ export default function Blog() {
                                                         <div className="single-blog-content-left-info-category hidden md:block">
                                                             <CategoryTag title={currentBlog.category}/>
                                                         </div>
-                                                        <div className="single-blog-content-left-info-author-date w-full md:w-auto flex gap-6 lg:gap-12 justify-between text-[0.9rem] md:text-[1rem] text-muted-foreground">
+                                                        <div className="single-blog-content-left-info-author-date w-full md:w-auto flex gap-6 lg:gap-12 justify-between text-sm text-muted-foreground">
                                                             <div className="flex gap-2 items-center">
                                                                 <UserPen className="inline" size={20}/>
                                                                 {currentBlog.author}
@@ -95,20 +95,26 @@ export default function Blog() {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="single-blog-content-left-title text-[1.1rem] md:text-[1.2rem] lg:text-[1.2rem] font-bold capitalize px-4 py-3 border-l-2 border-l-primary bg-accent sticky top-15 md:top-20">
-                                                        {currentBlog.title}
+                                                    <div className="single-blog-content-left-title flex flex-col gap-1 text-[1.1rem] md:text-[1.2rem] lg:text-[1.2rem] font-bold capitalize px-4 py-3 border-l-2 border-l-primary bg-accent sticky top-15 md:top-20"> 
+                                                        <span>
+                                                            {currentBlog.title}
+                                                        </span>
+                                                        <span className="flex items-center gap-1 text-muted-foreground text-sm font-normal">
+                                                            <Clock size={14}/>
+                                                            {calculateReadTime(currentBlog.content)} min read
+                                                        </span>
                                                     </div>
                                                     <div className="single-blog-content-left-description order-4 mt-0 md:mt-2 lg:mt-4">
                                                         <p>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
-                                                            {currentBlog.description}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
+                                                            {currentBlog.content}<br></br><br></br>
                                                         </p>
                                                     </div>
                                                 </article>

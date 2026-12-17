@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import CategoryTag from "../category-tag";
-import { CalendarClock, UserPen } from "lucide-react";
-import { formatShortDate } from "@/lib/utils";
+import { CalendarClock, UserPen, Clock } from "lucide-react";
+
+import { calculateReadTime, formatShortDate } from "@/lib/utils";
 
 interface cardItem {
     id: number;
@@ -35,25 +36,29 @@ export default function Card({data, width}: cardItemProps) {
                         preload
                     />
                 </figure>
-                <div className="card-content flex flex-col gap-3 p-4 md:p-4 text-card-featured-foreground md:text-foreground">
+                <div className="card-content flex flex-col gap-2 p-4 md:p-4 text-card-featured-foreground md:text-foreground">
                     <div className="card-category-tag absolute left-2 top-3">
                         <CategoryTag title={data.category}/>
                     </div>
-                    <header className="card-header text-[1.3rem] lg:text-[1.2rem] font-extrabold capitalize">
-                        <h1 className="line-clamp-3 underline md:no-underline group-hover:underline duration-300">{data.title}</h1>
+                    <header className="card-header text-[1.1rem] lg:text-[1rem] font-extrabold capitalize">
+                        <h1 className="line-clamp-3 leading-5 md:leading-6 underline md:no-underline group-hover:underline duration-300">{data.title}</h1>
                     </header>
                     <div className="card-body">
-                        <span className="line-clamp-2 text-[0.9rem] md:text-[1rem] leading-6 md:leading-7">
+                        <span className="line-clamp-2 text-[0.9rem] md:text-[1rem] leading-5 md:leading-6">
                             {data.content}
                         </span>
+                        <span className="flex items-center gap-1 text-sm text-muted-foreground mt-2">
+                            <Clock size={16}/>
+                            {calculateReadTime(data.content)} min read
+                        </span>
                     </div>
-                    <footer className="card-footer flex gap-8 mt-2 text-[0.9rem] md:text-[1rem] md:text-muted-foreground">
+                    <footer className="card-footer flex gap-8 text-sm md:text-muted-foreground">
                         <div className="card-footer-date flex items-center gap-1">
-                            <CalendarClock size={20}/>
+                            <CalendarClock size={16}/>
                             {formatShortDate(data.publishedDate)}
                         </div>
                         <div className="card-footer-author flex items-center gap-1">
-                            <UserPen size={20}/> 
+                            <UserPen size={16}/> 
                             {data.author}
                         </div>
                     </footer>

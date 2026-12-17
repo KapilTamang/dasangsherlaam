@@ -28,11 +28,11 @@ export default function CardRowLarge ({data}: cardItemProps){
                         preload
                     />
                 </figure>
-                <div className="card-content flex flex-1 flex-col gap-4 justify-center items-center text-center bg-accent text-foreground capitalize p-4 md:p-6">
+                <div className="card-content flex flex-1 flex-col gap-6 justify-center items-center text-center bg-accent text-foreground capitalize p-4 md:p-6">
                     <header className="card-header">
-                        <h1 className="w-full md:w-sm lg:w-lg text-[1.3rem] md:text-[2rem] lg:text-[2.8rem] leading-8 md:leading-11 lg:leading-14 font-extrabold group-hover:underline underline md:no-underline">{data.title}</h1>
+                        <h1 className="w-full md:w-sm lg:w-lg text-[1.3rem] md:text-[1.6rem] lg:text-[2.2rem] leading-8 md:leading-10 lg:leading-12 font-extrabold group-hover:underline underline md:no-underline">{data.title}</h1>
                     </header>
-                    <span className="line-clamp-3 w-full md:w-sm lg:w-lg font-light text-[0.9rem] md:text-[1rem] leading-6 md:leading-7">
+                    <span className="line-clamp-3 w-full md:w-sm lg:w-lg font-light text-[0.9rem] md:text-[1rem] leading-5 md:leading-6">
                         {data.content}
                     </span>
                     <p className="text-left capitalize font-semibold text-muted-foreground">by {data.author} </p>
