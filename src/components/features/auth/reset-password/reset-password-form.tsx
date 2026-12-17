@@ -11,9 +11,8 @@ import { Button } from "@/components/ui/button";
 import { submitResetPasswordForm } from "@/actions/auth/reset-password/action";
 import {toast} from "sonner";
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog';
-import { Progress } from "@/components/ui/progress";
 import { CircleDashed, RotateCcwKey, RotateCcw, Key } from "lucide-react";
+import { LoaderDialog } from "@/components/shared/loader-dialog";
 
 export default function ResetPasswordForm() {
     const router = useRouter();
@@ -77,20 +76,15 @@ export default function ResetPasswordForm() {
 
     return (
         <>
-             <Dialog open={isDialogOpen}>
-                <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 font-bold uppercase"><RotateCcwKey className="inline text-primary" size={20}/>password reset request</DialogTitle>
-                        <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                            <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                            Submitting your password reset request..</DialogDescription>
-                        <Progress value={progress} className="w-full h-2 mt-2"/>
-                        <DialogDescription className="italic">
-                            Please wait while password is being reset.
-                        </DialogDescription>
-                    </DialogHeader>
-                </DialogContent>
-            </Dialog>
+            <LoaderDialog
+                isDialogOpen={isDialogOpen}
+                IconTitle={RotateCcwKey}
+                IconDescription={CircleDashed}
+                title="password reset request"
+                descriptionBody="Submitting password reset request..."
+                descriptionFooter="Please wait while password is being reset."
+                progress={progress}
+            />
             <form onSubmit={form.handleSubmit(handleSubmit)} className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-background rounded-xl shadow-lg">
                 <span className="reset-password-form-title absolute -top-5 left-5 md:left-8 bg-primary text-[0.9rem] lg:text-[1rem] font-bold text-card-featured-foreground uppercase px-4 py-1.5 rounded-md">reset password</span>
                 <span className="bg-accent py-2.5 flex gap-2 justify-center items-center text-[1rem] md:text-[1.1rem] font-bold capitalize rounded-sm">
