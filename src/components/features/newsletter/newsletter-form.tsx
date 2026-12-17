@@ -12,8 +12,7 @@ import {ButtonGroup} from "@/components/ui/button-group";
 import {Input} from "@/components/ui/input";
 import {toast} from "sonner";
 import {Checkbox} from "@/components/ui/checkbox";
-import {Progress} from "@/components/ui/progress";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog';
+import { LoaderDialog } from "@/components/shared/loader-dialog";
 import {MailPlus, CircleDashed} from "lucide-react";
 
 export default function NewsLetterForm() {
@@ -76,20 +75,15 @@ export default function NewsLetterForm() {
     return(
         <div className="flex flex-col gap-2">
              {
-                <Dialog open={isDialogOpen}>
-                    <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                        <DialogHeader>
-                            <DialogTitle className="flex items-center gap-2 font-bold uppercase"><MailPlus className="inline text-primary" size={20}/>Subscription request</DialogTitle>
-                            <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                                 <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                                Processing your request...</DialogDescription>
-                            <Progress value={progress} className="w-full h-2 mt-2"/>
-                            <DialogDescription className="italic">
-                                Please wait while we submit your request.
-                            </DialogDescription>
-                        </DialogHeader>
-                    </DialogContent>
-                </Dialog>
+                <LoaderDialog
+                    isDialogOpen={isDialogOpen}
+                    IconTitle={MailPlus}
+                    IconDescription={CircleDashed}
+                    title="subscription request"
+                    descriptionBody="Procressing your request..."
+                    descriptionFooter="Please wait while we submit your request."
+                    progress={progress}
+                />
             }
             <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
                 <FieldGroup>
