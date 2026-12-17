@@ -12,10 +12,9 @@ import { Button } from "@/components/ui/button";
 import { submitLoginForm } from "@/actions/auth/login/action";
 import {toast} from "sonner";
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog';
-import {Progress} from "@/components/ui/progress";
 import {LogIn, Send, Key, ShieldUser, Mail, CircleDashed} from "lucide-react";
 import { FaGoogle, FaFacebookF } from "react-icons/fa6";
+import { LoaderDialog } from "@/components/shared/loader-dialog";
 
 export function LoginForm () {
     const router = useRouter();
@@ -77,20 +76,14 @@ export function LoginForm () {
 
     return (
         <>
-            <Dialog open={isDialogOpen}>
-                <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 font-bold uppercase"><LogIn className="inline text-primary" size={20}/>login request</DialogTitle>
-                        <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                                <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                            Submitting login credentials...</DialogDescription>
-                        <Progress value={progress} className="w-full h-2 mt-2"/>
-                        <DialogDescription className="italic">
-                            Please wait while attempting to login.
-                        </DialogDescription>
-                    </DialogHeader>
-                </DialogContent>
-            </Dialog>
+             <LoaderDialog 
+                isDialogOpen={isDialogOpen} 
+                IconTitle={LogIn} 
+                IconDescription={CircleDashed} 
+                descriptionBody="Submitting login credentials..."
+                descriptionFooter="Please wait while attempting login."
+                progress={progress}
+             />
              <form onSubmit={form.handleSubmit(handleSubmit)} className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-background rounded-xl shadow-lg">
                 <span className="login-form-title absolute -top-5 left-5 md:left-8 bg-primary text-[0.9rem] lg:text-[1rem] font-bold text-card-featured-foreground uppercase px-4 py-1.5 rounded-md">login</span>
                 <span className="bg-accent py-2.5 flex gap-2 justify-center items-center text-[1rem] md:text-[1.1rem] font-bold capitalize rounded-sm">
@@ -161,7 +154,7 @@ export function LoginForm () {
                         <FieldDescription className="text-center">
                             Don&apos;t have an account?{" "}
                             <Link href="/auth/register" className="underline underline-offset-4">
-                            Register
+                                Register
                             </Link>
                         </FieldDescription>
                     </Field>
