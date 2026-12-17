@@ -9,13 +9,12 @@ import { EmailVerificationFormValues, emailVerificationSchema } from "@/actions/
 import { Button } from "@/components/ui/button"
 import { submitEmailVerificationForm, resendCode } from "@/actions/auth/email-verification/action"
 import {toast} from "sonner"
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog'
-import { Progress } from "@/components/ui/progress"
 import { MailCheck, CircleDashed, RectangleEllipsis } from "lucide-react"
 import { Field, FieldError } from "@/components/ui/field"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 import {InputOTP,InputOTPGroup,InputOTPSlot} from "@/components/ui/input-otp"
 import { formatTime } from "@/lib/utils"
+import { LoaderDialog } from "@/components/shared/loader-dialog"
 
 export default function EmailVerificationForm() {
     const router = useRouter();
@@ -134,35 +133,25 @@ export default function EmailVerificationForm() {
     return (
         <>
             {/* Dialog for submitting email verification code */}
-            <Dialog open={isVerifyDialogOpen}>
-                <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 font-bold uppercase"><MailCheck className="inline text-primary" size={20}/>email verification request</DialogTitle>
-                        <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                                <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                            Submitting email verification code...</DialogDescription>
-                        <Progress value={progress} className="w-full h-2 mt-2"/>
-                        <DialogDescription className="italic">
-                            Please wait while attempting for email verificaion.
-                        </DialogDescription>
-                    </DialogHeader>
-                </DialogContent>
-            </Dialog>
+            <LoaderDialog
+                isDialogOpen={isVerifyDialogOpen} 
+                IconTitle={MailCheck}
+                IconDescription={CircleDashed}
+                title="email verification request"
+                descriptionBody="Submitting email verifiaction code..."
+                descriptionFooter="Please wait while attempting for email verification."
+                progress={progress}
+            />
             {/* Dialog for submitting email verification code resend */}
-            <Dialog open={isResendCodeDialogOpen}>
-                <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 font-bold uppercase"><RectangleEllipsis className="inline text-primary" size={20}/>email verification code request</DialogTitle>
-                        <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                                <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                            Sending email verification code...</DialogDescription>
-                        <Progress value={progress} className="w-full h-2 mt-2"/>
-                        <DialogDescription className="italic">
-                            Please wait while email verification code is sent.
-                        </DialogDescription>
-                    </DialogHeader>
-                </DialogContent>
-            </Dialog>
+            <LoaderDialog
+                isDialogOpen={isResendCodeDialogOpen} 
+                IconTitle={RectangleEllipsis}
+                IconDescription={CircleDashed}
+                title="email verification code request"
+                descriptionBody="Sending email verification code..."
+                descriptionFooter="Please wait while email verification code is sent."
+                progress={progress}
+            />
             <form onSubmit={form.handleSubmit(handleSubmit)} className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-background rounded-xl shadow-lg">
                 <span className="email-verification-form-title absolute -top-5 left-5 md:left-8 bg-primary text-[0.9rem] lg:text-[1rem] font-bold text-card-featured-foreground uppercase px-4 py-1.5 rounded-md">Email Verification</span>
                 <span className="bg-accent px-2 py-2.5 flex gap-2 md:gap-4 justify-center items-start md:items-center text-[0.9rem] md:text-[1rem] font-normal capitalize rounded-sm">
