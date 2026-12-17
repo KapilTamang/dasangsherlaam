@@ -8,18 +8,19 @@ interface loaderDialogProps {
     isDialogOpen: boolean,
     IconTitle: LucideIcon,
     IconDescription: LucideIcon,
+    title: string,
     descriptionBody: string,
     descriptionFooter: string,
     progress: number
 }
-export function LoaderDialog({isDialogOpen, IconTitle, IconDescription, descriptionBody, descriptionFooter, progress}: loaderDialogProps) {
+export function LoaderDialog({isDialogOpen, IconTitle, IconDescription, title, descriptionBody, descriptionFooter, progress}: loaderDialogProps) {
     return(
         <Dialog open={isDialogOpen}>
             <DialogContent className="sm:max-w-sm" showCloseButton={false}>
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 font-bold uppercase">
                         <IconTitle className="inline text-primary" size={20}/>
-                        login request
+                        {title}
                     </DialogTitle>
                     <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
                         <IconDescription className="inline text-muted-foreground animate-spin" size={16}/>

@@ -80,6 +80,7 @@ export function LoginForm () {
                 isDialogOpen={isDialogOpen} 
                 IconTitle={LogIn} 
                 IconDescription={CircleDashed} 
+                title="Login Request"
                 descriptionBody="Submitting login credentials..."
                 descriptionFooter="Please wait while attempting login."
                 progress={progress}
