@@ -104,6 +104,7 @@ export function CreatePostForm() {
             formData.append("image", values.image);
             formData.append("status", status)
 
+
             const response = await createPost(
                 { success: false, message: "" },
                 formData

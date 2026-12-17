@@ -15,7 +15,7 @@ export default function CreatePost() {
                             </span>
                             </div>
                         </div>
-                        <div>
+                        <div className="create-post-form">
                             <CreatePostForm/>
                         </div>
                     </div>   

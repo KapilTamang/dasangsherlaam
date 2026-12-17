@@ -15,6 +15,9 @@ import {
   Heading1,
   Heading2,
   Heading3,
+  Heading4,
+  Heading5,
+  Heading6,
   List,
   ListOrdered,
   Quote,
@@ -40,6 +43,9 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
         extensions: [
             StarterKit.configure({
                 link: false,
+                heading: {
+                    levels: [1, 2, 3, 4, 5, 6],
+                },
             }),
             Link.configure({
                 openOnClick: false,
@@ -57,9 +63,9 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
         },
         editorProps: {
             attributes: {
-                class: "min-h-[250px] w-full outline-none px-4 py-3 prose prose-sm dark:prose-invert max-w-none focus:outline-none",
+                class: "tiptap-editor"
             },
-        },
+        }
     });
     
     React.useEffect(() => {
@@ -127,7 +133,59 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
     };
 
     return (
-        <div className="border rounded-lg overflow-hidden">
+        <div  className="
+            border rounded-lg overflow-hidden
+
+            [&_.tiptap-editor]:min-h-62.5
+            [&_.tiptap-editor]:p-4
+            [&_.tiptap-editor]:outline-none
+
+            [&_.tiptap-editor_ul]:list-disc
+            [&_.tiptap-editor_ul]:pl-6
+
+            [&_.tiptap-editor_ol]:list-decimal
+            [&_.tiptap-editor_ol]:pl-6
+
+            [&_.tiptap-editor_li]:my-1
+
+            [&_.tiptap-editor_blockquote]:border-l-4
+            [&_.tiptap-editor_blockquote]:border-muted-foreground
+            [&_.tiptap-editor_blockquote]:pl-4
+            [&_.tiptap-editor_blockquote]:italic
+            [&_.tiptap-editor_blockquote]:text-muted-foreground
+
+            [&_.tiptap-editor_a]:text-primary
+            [&_.tiptap-editor_a]:underline
+            [&_.tiptap-editor_a]:underline-offset-4
+            [&_.tiptap-editor_a]:cursor-pointer
+
+            [&_.tiptap-editor_h1]:text-3xl
+            [&_.tiptap-editor_h1]:font-bold
+            [&_.tiptap-editor_h1]:leading-tight
+            [&_.tiptap-editor_h1]:my-4
+
+            [&_.tiptap-editor_h2]:text-2xl
+            [&_.tiptap-editor_h2]:font-bold
+            [&_.tiptap-editor_h2]:leading-tight
+            [&_.tiptap-editor_h2]:my-3
+
+            [&_.tiptap-editor_h3]:text-xl
+            [&_.tiptap-editor_h3]:font-semibold
+            [&_.tiptap-editor_h3]:leading-tight
+            [&_.tiptap-editor_h3]:my-2
+
+            [&_.tiptap-editor_h4]:text-base
+            [&_.tiptap-editor_h4]:font-bold
+            [&_.tiptap-editor_h4]:my-2
+
+            [&_.tiptap-editor_h5]:text-sm
+            [&_.tiptap-editor_h5]:font-bold
+            [&_.tiptap-editor_h5]:my-2
+
+            [&_.tiptap-editor_h6]:text-xs
+            [&_.tiptap-editor_h6]:font-bold
+            [&_.tiptap-editor_h6]:my-2
+        ">
         {/* Toolbar */}
             <div className="flex flex-wrap items-center gap-1 p-2 bg-accent/50 border-b">
                 {
@@ -177,6 +235,30 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
                         () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
                         <Heading3 className="w-4 h-4" />,
                         "Heading 3"
+                    )
+                }
+                {
+                    toolbarButton(
+                        editor.isActive("heading", { level: 4 }),
+                        () => editor.chain().focus().toggleHeading({ level: 4 }).run(),
+                        <Heading4 className="w-4 h-4" />,
+                        "Heading 4"
+                    )
+                }
+                {
+                    toolbarButton(
+                        editor.isActive("heading", { level: 5 }),
+                        () => editor.chain().focus().toggleHeading({ level: 5 }).run(),
+                        <Heading5 className="w-4 h-4" />,
+                        "Heading 5"
+                    )
+                }
+                {
+                    toolbarButton(
+                        editor.isActive("heading", { level: 6 }),
+                        () => editor.chain().focus().toggleHeading({ level: 6 }).run(),
+                        <Heading6 className="w-4 h-4" />,
+                        "Heading 6"
                     )
                 }
                 <div className="w-px h-6 bg-border mx-1" />
