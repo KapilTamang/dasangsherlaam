@@ -10,8 +10,7 @@ import {Button} from "@/components/ui/button";
 import {submitContactForm} from "@/actions/contact/action";
 import { toast } from "sonner";
 import { InputGroup, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog';
-import {Progress} from "@/components/ui/progress";
+import { LoaderDialog } from "@/components/shared/loader-dialog";
 import {Send, Rocket, CircleDashed} from "lucide-react";
 
 export default function ContactForm () {
@@ -75,20 +74,15 @@ export default function ContactForm () {
 
     return(
         <>
-            <Dialog open={isDialogOpen}>
-                <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 font-bold uppercase"><Send className="inline text-primary" size={20}/>Message request</DialogTitle>
-                        <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                                <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                            Submitting your message...</DialogDescription>
-                        <Progress value={progress} className="w-full h-2 mt-2"/>
-                        <DialogDescription className="italic">
-                            Please wait while we submit your message.
-                        </DialogDescription>
-                    </DialogHeader>
-                </DialogContent>
-            </Dialog>
+            <LoaderDialog
+                isDialogOpen={isDialogOpen}
+                IconTitle={Send}
+                IconDescription={CircleDashed}
+                title="message request"
+                descriptionBody="Submitting your message..."
+                descriptionFooter="Please wait while we submit your message."
+                progress={progress}
+            />  
             <form onSubmit={form.handleSubmit(handleSubmit)} className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-background rounded-xl shadow-lg">
                 <span className="contact-form-title absolute -top-5 left-5 md:left-8 bg-primary text-[0.9rem] lg:text-[1rem] font-bold text-card-featured-foreground uppercase px-4 py-1.5 rounded-md">contact</span>
                 <span className="flex gap-2 justify-center items-center text-[0.9rem] md:text-[1rem] text-muted-foreground font-normal italic">
