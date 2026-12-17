@@ -8,7 +8,7 @@ interface cardItem {
     id: number;
     title: string;
     slug: string;
-    description: string;
+    content: string;
     category: string;
     imageURL: string;
     publishedDate: Date;
@@ -44,7 +44,7 @@ export default function Card({data, width}: cardItemProps) {
                     </header>
                     <div className="card-body">
                         <span className="line-clamp-2 text-[0.9rem] md:text-[1rem] leading-6 md:leading-7">
-                            {data.description}
+                            {data.content}
                         </span>
                     </div>
                     <footer className="card-footer flex gap-8 mt-2 text-[0.9rem] md:text-[1rem] md:text-muted-foreground">

@@ -2,7 +2,7 @@
     id: number;
     title: string;
     slug: string;
-    description: string;
+    content: string;
     category: string;
     imageURL: string;
     publishedDate: Date;
@@ -22,7 +22,15 @@ const blogs: Blog[] = [
         id: 1,
         title: 'artificial intelligence and robotics',
         slug: 'artificial-intelligence-and-robotics',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
+        It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
+        animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
+        An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
+        It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
+        animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
+        An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -47,7 +55,7 @@ const blogs: Blog[] = [
         id: 2,
         title: 'AI assistant for modern innovations',
         slug: 'AI-assistant-for-modern-innovations',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -72,7 +80,7 @@ const blogs: Blog[] = [
         id: 3,
         title: 'think smartly in modern era',
         slug: 'think-smartly-in-modern-era',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -97,7 +105,7 @@ const blogs: Blog[] = [
         id: 4,
         title: 'marketing analysis with AI tools',
         slug: 'marketing-analysis-with-AI-tools',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -122,7 +130,7 @@ const blogs: Blog[] = [
         id: 5,
         title: 'hospitality in luxuty-hotels',
         slug: 'hospitality-in-luxury-hotels',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -147,7 +155,7 @@ const blogs: Blog[] = [
         id: 6,
         title: 'new findings in modern biomedical research',
         slug: 'new-findings-in-modern-biomedica-reasearch',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -172,7 +180,7 @@ const blogs: Blog[] = [
         id: 7,
         title: 'modern teaching methods in schools',
         slug: 'modern-teaching-methods-in-schools',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -197,7 +205,7 @@ const blogs: Blog[] = [
         id: 8,
         title: 'mapping our cosmic neighborhood: a deep dive into the milky way',
         slug: 'mapping-our-cosmic-neighborhood-a-deep-dive-into-the-milky-way',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -222,7 +230,7 @@ const blogs: Blog[] = [
         id: 9,
         title: 'Rocket Lab Spends $8 Billion to Acquire Iridium to Accelerate Vertical Integration',
         slug: 'rocket-lab-spends-8-billion-to-acquire-iridium-to-accelerate-vertical-integration',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -247,7 +255,7 @@ const blogs: Blog[] = [
         id: 10,
         title: 'Lionel Messi Ranked No. 2, Cristiano Ronaldo Falls to 79th in FIFA World Cup 2026 Power Rankings',
         slug: 'Lionel-Messi-Ranked-No-2-Cristiano-Ronaldo-Falls-to-79th-in-FIFA-World-Cup-2026-Power-Rankings',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
@@ -272,7 +280,7 @@ const blogs: Blog[] = [
         id: 11,
         title: 'The Future of Medical Technology: Transforming Healthcare Delivery',
         slug: 'The-Future-of-Medical-Technology-Transforming-Healthcare-Delivery',
-        description: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
+        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
         animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.

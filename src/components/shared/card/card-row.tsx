@@ -7,7 +7,7 @@ interface cardItem {
     id: number;
     title: string;
     slug: string;
-    description: string;
+    content: string;
     category: string;
     imageURL: string;
     publishedDate: Date;
