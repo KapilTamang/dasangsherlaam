@@ -88,8 +88,7 @@ export default function ReaderTraffic() {
                         <section className="page-views-per-visitor-chart lg:px-6 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs dark:*:data-[slot=card]:bg-card">
                             <PageViewsPerVisitorChart/>
                         </section>
-                        <section className="pages-category-analytics-cards grid grid-cols-1 @xl/main:grid-cols-2 @6xl/main:grid-cols-4 gap-4 lg:px-6 items-stretch
-                            *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs dark:*:data-[slot=card]:bg-card">
+                        <section className="pages-category-analytics-cards grid grid-cols-1 @xl/main:grid-cols-2 @6xl/main:grid-cols-4 gap-4 lg:px-6 items-stretch *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs dark:*:data-[slot=card]:bg-card">
                             <PageViewsByPagesChart selectedPeriod={selectedPeriod}/>
                             <PageViewsByCategoriesChart selectedPeriod={selectedPeriod}/>
                             <AverageTimeOnPagesChart selectedPeriod={selectedPeriod}/>
