@@ -45,6 +45,7 @@ import {
   X,
   RotateCcw,
   Save,
+  CircleDashed,
 } from "lucide-react";
 
 import { ImageResizer } from "@/app/(dashboard)/dashboard/_components/image-resizer";
@@ -53,6 +54,7 @@ import { TextEditor } from "@/app/(dashboard)/dashboard/_components/text-editor"
 import {toast} from "sonner"
 
 import categories from "@/data/category";
+import { LoaderDialog } from "@/components/shared/loader-dialog";
 
 export function CreatePostForm() {
     // Image crop ratio for post image
@@ -80,6 +82,31 @@ export function CreatePostForm() {
 
     const [imageResizerOpen, setImageResizerOpen] = React.useState(false);
 
+    const [status, setStatus] = React.useState<"draft" | "published">("draft");
+
+    //Dialog state
+    const [isDialogOpen, setIsDialogOpen] = React.useState<boolean>(false);
+
+    //Progress state
+    const [progress, setProgress] = React.useState<number>(10);
+
+    React.useEffect(() => {
+        if (isLoading) {
+            const interval = setInterval(() => {
+                setProgress((prev) => Math.min(prev + 20, 90));
+            }, 500);
+
+            return () => clearInterval(interval);
+        } 
+        else {
+            const timer = setTimeout(() => {
+                setProgress(10);
+            }, 1000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [isLoading, progress]);
+
     const form = useForm<PostFormValues>({
         resolver: zodResolver(postSchema),
         defaultValues: {
@@ -94,38 +121,49 @@ export function CreatePostForm() {
   // Create or save post
     const handleSubmit = async (values: PostFormValues, status: "draft" | "published") => {
         setIsLoading(true);
+        setIsDialogOpen(true);
+        setStatus(status);
+        //Simulating API call by adding delay
+        const timer =setTimeout(() => {
+            React.startTransition(async () => {
+                 try {
+                    const formData = new FormData();
 
-        try {
-            const formData = new FormData();
+                    formData.append("title", values.title);
+                    formData.append("content", values.content);
+                    formData.append("categoryId", values.categoryId);
+                    formData.append("image", values.image);
+                    formData.append("status", status)
 
-            formData.append("title", values.title);
-            formData.append("content", values.content);
-            formData.append("categoryId", values.categoryId);
-            formData.append("image", values.image);
-            formData.append("status", status)
+                    const response = await createPost(
+                        { success: false, message: "" },
+                        formData
+                    );
 
+                    if (!response.success) {
+                        toast.error(response.message)
+                        resetForm();
+                        return;
+                    }
+                    else {
+                        toast.success(response.message)
+                        resetForm();
+                        return
+                    }
+                
+                } catch (error) {
+                    toast.error("Create post error:");
 
-            const response = await createPost(
-                { success: false, message: "" },
-                formData
-            );
-
-            if (!response.success) {
-                toast.error(response.message)
-                resetForm();
-                return;
-            }
-            else {
-                toast.success(response.message)
-                resetForm();
-                return
-            }
-           
-        } catch (error) {
-            toast.error("Create post error:");
-        } finally {
-            setIsLoading(false);
-        }
+                } 
+                finally {
+                    setProgress(100);
+                    setIsLoading(false);
+                    setIsDialogOpen(false);
+                }
+            });
+        }, 3000)
+        //Clear timer if the component unmounts before the timer completes
+        return () => clearTimeout(timer);
     };
 
     // Remove selected image
@@ -169,267 +207,294 @@ export function CreatePostForm() {
     }, [imagePreview]);
 
     return (
-        <form
-        onSubmit={(e) => e.preventDefault()}
-        className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-secondary/50 rounded-xl shadow-sm"
-        >
-            <FieldGroup>
+        <>
+            {
+                status === "published" ? 
+                (
+                    <LoaderDialog
+                        isDialogOpen={isDialogOpen}
+                        IconTitle={Send}
+                        IconDescription={CircleDashed}
+                        title="article publish request"
+                        descriptionBody="Publising new article..."
+                        descriptionFooter="Please wait whie article is being published."
+                        progress={progress}
+                    />
+                ):
+                (
+                    <LoaderDialog
+                        isDialogOpen={isDialogOpen}
+                        IconTitle={Save}
+                        IconDescription={CircleDashed}
+                        title="aricle draft request"
+                        descriptionBody="Saving article as draft..."
+                        descriptionFooter="Please wait whie article is being saved."
+                        progress={progress}
+                    />
+                )
+            }
+            <form
+            onSubmit={(e) => e.preventDefault()}
+            className="relative flex flex-col px-6 lg:px-10 py-8 lg:py-12 w-full space-y-6 bg-secondary/50 rounded-xl shadow-sm"
+            >
+                <FieldGroup>
 
-                {/* Article title */}
-                <Controller
-                name="title"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                    <Field>
-                        <FieldLabel htmlFor={field.name}>
-                            Article Title
-                        </FieldLabel>
+                    {/* Article title */}
+                    <Controller
+                    name="title"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                        <Field>
+                            <FieldLabel htmlFor={field.name}>
+                                Article Title
+                            </FieldLabel>
 
-                        <InputGroup className="h-auto group relative">
-                            <InputGroupInput
-                            {...field}
-                            id={field.name}
-                            className="pl-10"
-                            aria-invalid={fieldState.invalid}
-                            placeholder="Enter title"
-                            disabled={isLoading}
-                            />
-
-                            <FileText className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary duration-300" />
-                        </InputGroup>
-
-                        <FieldError>
-                            {fieldState.error?.message}
-                        </FieldError>
-                    </Field>
-                )}
-                />
-
-                {/* Category */}
-                <Controller
-                name="categoryId"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                    <Field>
-                        <FieldLabel>Article Category</FieldLabel>
-
-                        <Select
-                            value={field.value}
-                            onValueChange={field.onChange}
-                            disabled={isLoading}
-                        >
-                            <SelectTrigger
-                            className="w-full"
-                            aria-invalid={fieldState.invalid}
-                            >
-                                <div className="flex items-center gap-2">
-                                    <List className="w-5 h-5 text-muted-foreground" />
-                                    <SelectValue placeholder="Select a category" />
-                                </div>
-                            </SelectTrigger>
-
-                            <SelectContent>
-                                {categories.map((category) => (
-                                    <SelectItem
-                                    key={category.id}
-                                    value={category.id.toLocaleString()}
-                                    >
-                                        {category.title}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-
-                        <FieldError>
-                            {fieldState.error?.message}
-                        </FieldError>
-                    </Field>
-                )}
-                />
-
-                {/* Article content */}
-                <Controller
-                name="content"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                    <Field>
-                        <FieldLabel>Article Content</FieldLabel>
-                        <TextEditor
-                            value={field.value ?? ""}
-                            onChange={field.onChange}
-                            disabled={isLoading}
-                        />
-                        <FieldDescription>
-                            Format your article using headings, lists, links,
-                            and text formatting.
-                        </FieldDescription>
-                        <FieldError>
-                            {fieldState.error?.message}
-                        </FieldError>
-                    </Field>
-                )}
-                />
-
-                {/* Article image */}
-                <Controller
-                name="image"
-                control={form.control}
-                render={({ fieldState }) => (
-                    <Field>
-                        <FieldLabel>Article Cover Image</FieldLabel>
-
-                        {imagePreview ? (
-                            <div className="relative w-full">
-                                <img
-                                    src={imagePreview}
-                                    alt="Article cover"
-                                    className="w-full aspect-video object-cover rounded-lg border"
+                            <InputGroup className="h-auto group relative">
+                                <InputGroupInput
+                                {...field}
+                                id={field.name}
+                                className="pl-10"
+                                aria-invalid={fieldState.invalid}
+                                placeholder="Enter title"
+                                disabled={isLoading}
                                 />
-                                <div className="absolute top-2 right-2 flex gap-2">
-                                    <Button
-                                    type="button"
-                                    variant="secondary"
-                                    size="sm"
-                                    onClick={() => setImageResizerOpen(true)}
-                                    disabled={isLoading}
-                                    >
-                                        <ImagePlus className="w-4 h-4 mr-1" />
-                                        Crop
-                                    </Button>
-                                    <Button
-                                    type="button"
-                                    variant="destructive"
-                                    size="icon"
-                                    onClick={removeImage}
-                                    disabled={isLoading}
-                                    >
-                                        <X className="w-4 h-4" />
-                                    </Button>
-                                </div>
-                            </div>
-                        ) : (
-                            <div
-                            onClick={() => fileInputRef.current?.click()}
-                            className="flex flex-col items-center justify-center gap-3 w-full min-h-48 border-2 border-dashed rounded-lg cursor-pointer hover:border-primary hover:bg-accent/50 duration-300"
+
+                                <FileText className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary duration-300" />
+                            </InputGroup>
+
+                            <FieldError>
+                                {fieldState.error?.message}
+                            </FieldError>
+                        </Field>
+                    )}
+                    />
+
+                    {/* Category */}
+                    <Controller
+                    name="categoryId"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                        <Field>
+                            <FieldLabel>Article Category</FieldLabel>
+
+                            <Select
+                                value={field.value}
+                                onValueChange={field.onChange}
+                                disabled={isLoading}
                             >
-                                <ImagePlus className="w-8 h-8 text-primary" />
-                                <div className="text-center">
-                                    <p className="font-semibold text-sm">
-                                        Upload article image
-                                    </p>
-                                    <p className="text-xs text-muted-foreground">
-                                        JPG, PNG or WEBP
-                                    </p>
+                                <SelectTrigger
+                                className="w-full"
+                                aria-invalid={fieldState.invalid}
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <List className="w-5 h-5 text-muted-foreground" />
+                                        <SelectValue placeholder="Select a category" />
+                                    </div>
+                                </SelectTrigger>
+
+                                <SelectContent>
+                                    {categories.map((category) => (
+                                        <SelectItem
+                                        key={category.id}
+                                        value={category.id.toLocaleString()}
+                                        >
+                                            {category.title}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+
+                            <FieldError>
+                                {fieldState.error?.message}
+                            </FieldError>
+                        </Field>
+                    )}
+                    />
+
+                    {/* Article content */}
+                    <Controller
+                    name="content"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                        <Field>
+                            <FieldLabel>Article Content</FieldLabel>
+                            <TextEditor
+                                value={field.value ?? ""}
+                                onChange={field.onChange}
+                                disabled={isLoading}
+                            />
+                            <FieldDescription>
+                                Format your article using headings, lists, links,
+                                and text formatting.
+                            </FieldDescription>
+                            <FieldError>
+                                {fieldState.error?.message}
+                            </FieldError>
+                        </Field>
+                    )}
+                    />
+
+                    {/* Article image */}
+                    <Controller
+                    name="image"
+                    control={form.control}
+                    render={({ fieldState }) => (
+                        <Field>
+                            <FieldLabel>Article Cover Image</FieldLabel>
+
+                            {imagePreview ? (
+                                <div className="relative w-full">
+                                    <img
+                                        src={imagePreview}
+                                        alt="Article cover"
+                                        className="w-full aspect-video object-cover rounded-lg border"
+                                    />
+                                    <div className="absolute top-2 right-2 flex gap-2">
+                                        <Button
+                                        type="button"
+                                        variant="secondary"
+                                        size="sm"
+                                        onClick={() => setImageResizerOpen(true)}
+                                        disabled={isLoading}
+                                        >
+                                            <ImagePlus className="w-4 h-4 mr-1" />
+                                            Crop
+                                        </Button>
+                                        <Button
+                                        type="button"
+                                        variant="destructive"
+                                        size="icon"
+                                        onClick={removeImage}
+                                        disabled={isLoading}
+                                        >
+                                            <X className="w-4 h-4" />
+                                        </Button>
+                                    </div>
                                 </div>
-                                <Button type="button" variant="secondary" size="sm" tabIndex={-1}>
-                                    <Upload className="w-4 h-4 mr-2" />
-                                    Browse Image
-                                </Button>
-                            </div>
-                        )}
-                        <input
-                            ref={fileInputRef}
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                            className="hidden"
-                            disabled={isLoading}
-                            onChange={(event) => {
-                                const file = event.target.files?.[0];
-
-                                if (!file) return;
-
-                                if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-                                    form.setError("image", {
-                                        message: "Only JPG, PNG and WEBP are allowed",
-                                    });
-
-                                    event.target.value = "";
-                                    return;
-                                }
-                                setPendingImage(file);
-                                setImageResizerOpen(true);
-                            }}
-                        />
-                        <FieldDescription>
-                            Recommended aspect ratio: {ratioWidth}:{ratioHeight}
-                        </FieldDescription>
-                        <FieldError>
-                            {fieldState.error?.message}
-                        </FieldError>
-                    </Field>
-                )}
-                />
-                <FieldSeparator />
-                {/* Form actions */}
-                <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-                    {/* Reset */}
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="w-full sm:w-auto"
-                        onClick={resetForm}
-                        disabled={isLoading || imageProcessing}
-                    >
-                        <RotateCcw className="w-4 h-4 mr-2" />
-                        Reset Form
-                    </Button>
-                    {/* Save draft and publish */}
-                    <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                        <Button
-                        type="button"
-                        variant="outline"
-                        className="w-full sm:w-auto"
-                        disabled={isLoading || imageProcessing}
-                        onClick={
-                            form.handleSubmit(
-                                (values) => {
-                                    handleSubmit(values, "draft")
-                                }
+                            ) : (
+                                <div
+                                onClick={() => fileInputRef.current?.click()}
+                                className="flex flex-col items-center justify-center gap-3 w-full min-h-48 border-2 border-dashed rounded-lg cursor-pointer hover:border-primary hover:bg-accent/50 duration-300"
+                                >
+                                    <ImagePlus className="w-8 h-8 text-primary" />
+                                    <div className="text-center">
+                                        <p className="font-semibold text-sm">
+                                            Upload article image
+                                        </p>
+                                        <p className="text-xs text-muted-foreground">
+                                            JPG, PNG or WEBP
+                                        </p>
+                                    </div>
+                                    <Button type="button" variant="secondary" size="sm" tabIndex={-1}>
+                                        <Upload className="w-4 h-4 mr-2" />
+                                        Browse Image
+                                    </Button>
+                                </div>
                             )}
-                        >
-                            <Save className="w-4 h-4 mr-2" />
-                            Save as Draft
-                        </Button>
+                            <input
+                                ref={fileInputRef}
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                className="hidden"
+                                disabled={isLoading}
+                                onChange={(event) => {
+                                    const file = event.target.files?.[0];
+
+                                    if (!file) return;
+
+                                    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                                        form.setError("image", {
+                                            message: "Only JPG, PNG and WEBP are allowed",
+                                        });
+
+                                        event.target.value = "";
+                                        return;
+                                    }
+                                    setPendingImage(file);
+                                    setImageResizerOpen(true);
+                                }}
+                            />
+                            <FieldDescription>
+                                Recommended aspect ratio: {ratioWidth}:{ratioHeight}
+                            </FieldDescription>
+                            <FieldError>
+                                {fieldState.error?.message}
+                            </FieldError>
+                        </Field>
+                    )}
+                    />
+                    <FieldSeparator />
+                    {/* Form actions */}
+                    <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                        {/* Reset */}
                         <Button
-                        type="button"
-                        variant="default"
-                        className="w-full sm:w-auto capitalize"
-                        disabled={isLoading || imageProcessing}
-                        onClick={
-                            form.handleSubmit(
-                                (values) => {
-                                    handleSubmit(values, "published");
-                                }
-                            )}
+                            type="button"
+                            variant="outline"
+                            className="w-full sm:w-auto"
+                            onClick={resetForm}
+                            disabled={isLoading || imageProcessing}
                         >
-                            <Send className="w-4 h-4 mr-2" />
-                            Publish
+                            <RotateCcw className="w-4 h-4 mr-2" />
+                            Reset Form
                         </Button>
+                        {/* Save draft and publish */}
+                        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                            <Button
+                            type="button"
+                            variant="outline"
+                            className="w-full sm:w-auto"
+                            disabled={isLoading || imageProcessing}
+                            onClick={
+                                form.handleSubmit(
+                                    (values) => {
+                                        handleSubmit(values, "draft")
+                                    }
+                                )}
+                            >
+                                <Save className="w-4 h-4 mr-2" />
+                                Save as Draft
+                            </Button>
+                            <Button
+                            type="button"
+                            variant="default"
+                            className="w-full sm:w-auto capitalize"
+                            disabled={isLoading || imageProcessing}
+                            onClick={
+                                form.handleSubmit(
+                                    (values) => {
+                                        handleSubmit(values, "published");
+                                    }
+                                )}
+                            >
+                                <Send className="w-4 h-4 mr-2" />
+                                Publish
+                            </Button>
+                        </div>
                     </div>
-                </div>
-            </FieldGroup>
-            {/* Image resizer component */}
-           <ImageResizer
-            open={imageResizerOpen}
-            image={pendingImage}
-            ratioWidth={ratioWidth}
-            ratioHeight={ratioHeight}
-            outputWidth={outputWidth}
-            outputHeight={outputHeight}
-            onOpenChange={setImageResizerOpen}
-            onApply={(resizedImage) => {
-                form.setValue("image", resizedImage, {
-                    shouldValidate: true,
-                    shouldDirty: true,
-                });
+                </FieldGroup>
+                {/* Image resizer component */}
+            <ImageResizer
+                open={imageResizerOpen}
+                image={pendingImage}
+                ratioWidth={ratioWidth}
+                ratioHeight={ratioHeight}
+                outputWidth={outputWidth}
+                outputHeight={outputHeight}
+                onOpenChange={setImageResizerOpen}
+                onApply={(resizedImage) => {
+                    form.setValue("image", resizedImage, {
+                        shouldValidate: true,
+                        shouldDirty: true,
+                    });
 
-                setImagePreview(URL.createObjectURL(resizedImage));
+                    setImagePreview(URL.createObjectURL(resizedImage));
 
-                setImageResizerOpen(false);
+                    setImageResizerOpen(false);
 
-                form.clearErrors("image");
-            }}
-            />
-        </form>
+                    form.clearErrors("image");
+                }}
+                />
+            </form>
+        </>
     );
 }
