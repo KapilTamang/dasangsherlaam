@@ -30,6 +30,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { DataTable } from "../../data-table/post-table/data-table"
 import {type Blog } from "../../data-table/post-table/columns"
 import blogs from "@/data/blogs"
+import { LoaderDialog } from '@/components/shared/loader-dialog'
 
 import { toast } from 'sonner'
 
@@ -88,16 +89,26 @@ export default function Post() {
 
     const performDelete = () => {
         selectedBlog && 
-        setIsLoading(true);
-        setIsProgressDialogOpen(true);
-        //Simulating API call by adding a timer
-        const timer = setTimeout(() => {
-            toast.success("Article deletion success.")
-            setProgress(100);
-            setIsLoading(false);
-            setIsProgressDialogOpen(false);
-            setSelectedBlog(undefined)
-        }, 3000);
+            setIsLoading(true);
+            setIsProgressDialogOpen(true);
+            //Simulating API call by adding delay
+            const timer =setTimeout(() => {
+                React.startTransition(async () => {
+                    const response = "success"
+                    if(response === "success") {
+                        toast.success("Article deletion success.")
+                    }
+                    else {
+                        toast.error("Article deletion failed.")
+                    }
+                    setProgress(100);
+                    setIsLoading(false);
+                    setIsProgressDialogOpen(false);
+                    setSelectedBlog(undefined)
+                });
+            }, 3000)
+            //Clear timer if the component unmounts before the timer completes
+            return () => clearTimeout(timer);
     }
 
     const performEdit = () => {
@@ -138,25 +149,16 @@ export default function Post() {
                 </div>
             </div>
             {
-                //Progress dialog 
-                <Dialog open={isProgressDialogOpen}>
-                    <DialogContent className="sm:max-w-sm" showCloseButton={false}>
-                        <DialogHeader>
-                            <DialogTitle className="flex items-center gap-2 font-bold uppercase">
-                                <Trash2 className="inline text-destructive" size={20}/>
-                                article delete request
-                            </DialogTitle>
-                            <DialogDescription className="flex items-center gap-2 font-medium capitalize mt-1">
-                                <CircleDashed className="inline text-muted-foreground animate-spin" size={16}/>
-                                deleting article
-                            </DialogDescription>
-                            <Progress value={progress} className="w-full h-2 mt-2"/>
-                            <DialogDescription className="italic">
-                                Please wait while article is being deleted.
-                            </DialogDescription>
-                        </DialogHeader>
-                    </DialogContent>
-                </Dialog>
+                //Delete loader dialog 
+                <LoaderDialog
+                    isDialogOpen={isProgressDialogOpen}
+                    IconTitle={Trash2}
+                    IconDescription={CircleDashed}
+                    title="article delete request"
+                    descriptionBody='Deleting article...'
+                    descriptionFooter='Please wait while article is being deleted.'
+                    progress={progress}
+                />
             }
             {
                 // Edit alert dialog
