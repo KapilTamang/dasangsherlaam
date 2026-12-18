@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import CategoryTag from "../category-tag";
-import { CalendarClock, UserPen, Clock } from "lucide-react";
+
+import { CalendarClock, UserPen} from "lucide-react";
+import { TfiTimer } from "react-icons/tfi";
 
 import { calculateReadTime, formatShortDate } from "@/lib/utils";
 
@@ -40,8 +42,8 @@ export default function Card({data, width}: cardItemProps) {
                     <CategoryTag title={data.category}/>
                 </div>
                 <div className="card-content relative flex flex-col gap-3 p-4 md:p-4 text-card-featured-foreground md:text-foreground">
-                     <span className="absolute right-2 -top-13 flex items-center gap-1 bg-secondary px-1.5 py-1 text-xs text-foreground capitalize mt-2 rounded-sm shadow-lg">
-                            <Clock size={14}/>
+                        <span className="absolute right-2 -top-13 flex items-center gap-1 bg-secondary px-1.5 py-1 text-xs text-foreground capitalize mt-2 rounded-sm shadow-lg">
+                            <TfiTimer size={14}/>
                             {calculateReadTime(data.content)} min read
                         </span>
                     <header className="card-header text-[1.1rem] lg:text-[1rem] font-extrabold capitalize">
@@ -55,11 +57,15 @@ export default function Card({data, width}: cardItemProps) {
                     <footer className="card-footer flex gap-8 text-sm md:text-muted-foreground">
                         <div className="card-footer-date flex items-center gap-1">
                             <CalendarClock size={16}/>
-                            {formatShortDate(data.publishedDate)}
+                            <span>
+                                {formatShortDate(data.publishedDate)}
+                            </span>
                         </div>
                         <div className="card-footer-author flex items-center gap-1">
                             <UserPen size={16}/> 
-                            {data.author}
+                            <span>
+                                {data.author}
+                            </span>
                         </div>
                     </footer>
                 </div>

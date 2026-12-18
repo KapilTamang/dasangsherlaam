@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import { CalendarClock, UserPen, Clock } from 'lucide-react';
+import { TfiTimer } from "react-icons/tfi";
+
 import CategoryTag from '../category-tag';
 
 import { formatShortDate, calculateReadTime } from '@/lib/utils';
@@ -44,16 +46,22 @@ export default function FeaturedCard({data}: cardItemProps) {
                         </header>
                         <div className="card-footer flex gap-6 mt-2 text-md">
                             <div className="card-footer-date flex items-center gap-1">
-                                <CalendarClock size={20}/>
-                                {formatShortDate(data.publishedDate)}
+                                <CalendarClock size={18}/>
+                                <span className="translate-y-px">
+                                    {formatShortDate(data.publishedDate)}
+                                </span>
+                            </div>
+                            <div className="card-footer-read-time flex items-center gap-1">
+                                <TfiTimer size={18}/> 
+                                <span className="translate-y-px">
+                                    {calculateReadTime(data.content)} min read
+                                </span>
                             </div>
                             <div className="card-footer-author flex items-center gap-1">
-                                <Clock size={20}/> 
-                                {calculateReadTime(data.content)} min read
-                            </div>
-                            <div className="card-footer-author flex items-center gap-1">
-                                <UserPen size={20}/> 
-                                {data.author}
+                                <UserPen size={18}/> 
+                                <span className="translate-y-px">
+                                    {data.author}
+                                </span>                     
                             </div>
                         </div>
                     </div>

@@ -56,7 +56,9 @@ export default function CardRow({data, type} : cardItemProps) {
                             </span>
                            <span className="flex items-center gap-0.5">
                                 <Clock size={16}/>
-                                {calculateReadTime(data.content)} min read
+                                <span>
+                                    {calculateReadTime(data.content)} min read
+                                </span>
                            </span>
                         </div>
                     </footer>

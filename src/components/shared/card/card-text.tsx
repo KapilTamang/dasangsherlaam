@@ -39,11 +39,11 @@ export default function CardText({data} : cardItemProps) {
                         </div> */}
                         <div className="card-footer-date-time flex gap-4 text-sm text-muted-foreground">
                             <span className="flex gap-1 items-center">
-                                <CalendarClock size={14}/>
+                                <CalendarClock size={16}/>
                                 {formatShortDate(data.publishedDate)}
                             </span>
                             <span className="flex gap-1 items-center">
-                                <Clock size={14}/>
+                                <Clock size={16}/>
                                 {calculateReadTime(data.content)} min read
                             </span>
                         </div>

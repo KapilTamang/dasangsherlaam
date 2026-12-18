@@ -84,13 +84,13 @@ export default function Blog() {
                                                         <div className="single-blog-content-left-info-category hidden md:block">
                                                             <CategoryTag title={currentBlog.category}/>
                                                         </div>
-                                                        <div className="single-blog-content-left-info-author-date w-full md:w-auto flex gap-6 lg:gap-12 justify-between text-sm text-muted-foreground">
-                                                            <div className="flex gap-2 items-center">
-                                                                <UserPen className="inline" size={20}/>
+                                                        <div className="single-blog-content-left-info-author-date w-full md:w-auto flex gap-6 lg:gap-8 justify-between text-sm text-muted-foreground">
+                                                            <div className="flex gap-1 items-center">
+                                                                <UserPen className="inline" size={16}/>
                                                                 {currentBlog.author}
                                                             </div>
-                                                            <div className="flex gap-2 items-center">
-                                                                <CalendarClock className="inline" size={20}/>
+                                                            <div className="flex gap-1 items-center">
+                                                                <CalendarClock className="inline" size={16}/>
                                                                 {formatShortDate(currentBlog.publishedDate)}
                                                             </div>
                                                         </div>
