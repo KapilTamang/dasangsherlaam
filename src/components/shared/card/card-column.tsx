@@ -36,20 +36,20 @@ export default function Card({data, width}: cardItemProps) {
                         preload
                     />
                 </figure>
-                <div className="card-content flex flex-col gap-2 p-4 md:p-4 text-card-featured-foreground md:text-foreground">
-                    <div className="card-category-tag absolute left-2 top-3">
-                        <CategoryTag title={data.category}/>
-                    </div>
+                 <div className="card-category-tag absolute left-2 top-3">
+                    <CategoryTag title={data.category}/>
+                </div>
+                <div className="card-content relative flex flex-col gap-3 p-4 md:p-4 text-card-featured-foreground md:text-foreground">
+                     <span className="absolute right-2 -top-13 flex items-center gap-1 bg-secondary px-1.5 py-1 text-xs text-foreground capitalize mt-2 rounded-sm shadow-lg">
+                            <Clock size={14}/>
+                            {calculateReadTime(data.content)} min read
+                        </span>
                     <header className="card-header text-[1.1rem] lg:text-[1rem] font-extrabold capitalize">
                         <h1 className="line-clamp-3 leading-5 md:leading-6 underline md:no-underline group-hover:underline duration-300">{data.title}</h1>
                     </header>
                     <div className="card-body">
                         <span className="line-clamp-2 text-[0.9rem] md:text-[1rem] leading-5 md:leading-6">
                             {data.content}
-                        </span>
-                        <span className="flex items-center gap-1 text-sm text-muted-foreground mt-2">
-                            <Clock size={16}/>
-                            {calculateReadTime(data.content)} min read
                         </span>
                     </div>
                     <footer className="card-footer flex gap-8 text-sm md:text-muted-foreground">

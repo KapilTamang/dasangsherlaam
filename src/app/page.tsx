@@ -28,7 +28,7 @@ export default function Home() {
 	//Fetching dummy data..
 	const trending = blogs.filter((blog) => blog.category !== 'featured').slice(0,5);
 	//Fetching author's pick blogs
-	const latest = blogs.filter((blog) => blog.category !== 'featured').slice(0,6);
+	const latest = blogs.filter((blog) => blog.category !== 'featured').slice(0,8);
 	//Finding featured blog
 	const featured = blogs.find((blog) => blog.category == 'featured');
 	const exclusiveMain = blogs.find((blog) => blog.category == 'exclusive')

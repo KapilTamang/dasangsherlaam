@@ -34,10 +34,10 @@ export default function CardText({data} : cardItemProps) {
                         </h1>
                     </header>
                     <footer className="card-footer flex flex-col gap-2 md:text-foreground text-sm capitalize">
-                        <div className="card-footer-author">
+                        {/* <div className="card-footer-author">
                             by {data.author}
-                        </div>
-                        <div className="card-footer-date-time flex gap-4 text-xs text-muted-foreground">
+                        </div> */}
+                        <div className="card-footer-date-time flex gap-4 text-sm text-muted-foreground">
                             <span className="flex gap-1 items-center">
                                 <CalendarClock size={14}/>
                                 {formatShortDate(data.publishedDate)}

@@ -35,7 +35,7 @@ export default function CardRow({data, type} : cardItemProps) {
                         preload
                     />
                 </figure>
-                <div className="card-content flex flex-2 flex-col items-start gap-2 md:gap-3 text-card-featured-foreground md:text-card-thumbnail-foreground p-4 md:p-0">
+                <div className="card-content flex flex-2 flex-col items-start gap-2 md:gap-2.5 text-card-featured-foreground md:text-card-thumbnail-foreground p-4 md:p-0">
                     <header className="card-header text-xl font-bold">
                         <div className="category-tag block md:hidden">
                             <CategoryTag title={data.category}/>
@@ -43,19 +43,21 @@ export default function CardRow({data, type} : cardItemProps) {
                         <h1 className="underline md:no-underline md:group-hover:underline text-[1rem] md:text-[0.9rem] leading-6 md:leading-5 capitalize duration-300">
                             {data.title}
                         </h1>
-                        <div className="read-time flex items-center gap-1 text-sm font-normal mt-1.5">
-                            <Clock size={14}/>
-                            {calculateReadTime(data.content)} min read
-                        </div>
                     </header>
-                    <footer className="card-footer flex flex-col gap-2 md:text-muted-foreground text-sm">
+                    <footer className="card-footer flex flex-col gap-2.5 md:text-muted-foreground text-sm">
                         <div className="category-tag hidden md:block">
                             <span className="bg-primary text-card-featured-foreground px-2 py-1 text-xs capitalize">
                                 {data.category}
                             </span>
                         </div>
-                        <div className="card-footer-date">
-                            {formatShortDate(data.publishedDate)}
+                        <div className="card-footer-date flex gap-3">
+                            <span>
+                                {formatShortDate(data.publishedDate)}
+                            </span>
+                           <span className="flex items-center gap-0.5">
+                                <Clock size={16}/>
+                                {calculateReadTime(data.content)} min read
+                           </span>
                         </div>
                     </footer>
                 </div>
