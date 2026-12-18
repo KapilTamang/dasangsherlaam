@@ -5,6 +5,7 @@ import blogs from '@/data/blogs';
 import Error from '@/app/errors/404/page'
 import { formatShortDate } from '@/lib/utils';
 import { StatusBadge } from '@/app/(dashboard)/dashboard/_components/status-badge';
+import { EditPostForm } from '@/app/(dashboard)/features/post/edit-post/edit-post-form';
 
 export default function EditPost() {
     const params = useParams()
@@ -35,8 +36,8 @@ export default function EditPost() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div>
-                                        {currentBlog.title}
+                                    <div className="create-post-form">
+                                        <EditPostForm/>
                                     </div>
                                 </div>   
                             </div>

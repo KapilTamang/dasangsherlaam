@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -48,6 +48,8 @@ import {
   CircleDashed,
 } from "lucide-react";
 
+import { TfiTimer } from "react-icons/tfi";
+
 import { ImageResizer } from "@/app/(dashboard)/dashboard/_components/image-resizer";
 import { TextEditor } from "@/app/(dashboard)/dashboard/_components/text-editor";
 
@@ -55,6 +57,9 @@ import {toast} from "sonner"
 
 import categories from "@/data/category";
 import { LoaderDialog } from "@/components/shared/loader-dialog";
+
+import { getPlainText } from "../../../actions/post/create-post/schema";
+import { calculateReadTime } from "@/lib/utils";
 
 export function CreatePostForm() {
     // Image crop ratio for post image
@@ -83,6 +88,8 @@ export function CreatePostForm() {
     const [imageResizerOpen, setImageResizerOpen] = React.useState(false);
 
     const [status, setStatus] = React.useState<"draft" | "published">("draft");
+
+    const [readTime, setReadTime] = React.useState<number>(0);
 
     //Dialog state
     const [isDialogOpen, setIsDialogOpen] = React.useState<boolean>(false);
@@ -117,6 +124,25 @@ export function CreatePostForm() {
             status: "draft"
         },
     });
+
+    //Tracking content typing
+    const content = useWatch({
+        control: form.control,
+        name: "content"
+    })
+
+    //Track content typing to calculate live read time
+    React.useEffect(() => {
+        const plainContent = getPlainText(content);
+
+        if(plainContent !== "") {
+            setReadTime(calculateReadTime(plainContent))
+        }
+        else{
+            setReadTime(0)
+        }
+    
+    }, [content])
 
   // Create or save post
     const handleSubmit = async (values: PostFormValues, status: "draft" | "published") => {
@@ -323,9 +349,15 @@ export function CreatePostForm() {
                                 onChange={field.onChange}
                                 disabled={isLoading}
                             />
-                            <FieldDescription>
-                                Format your article using headings, lists, links,
-                                and text formatting.
+                            <FieldDescription className="flex justify-between">
+                                <span>
+                                    Format your article using headings, lists, links,
+                                    and text formatting. 
+                                </span>
+                                <span className="flex items-center gap-1 capitalize">
+                                    <TfiTimer size={14}/>
+                                    <span className="">{readTime}</span> min read
+                                </span>
                             </FieldDescription>
                             <FieldError>
                                 {fieldState.error?.message}

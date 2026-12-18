@@ -1,7 +1,7 @@
 
 import { z } from "zod";
 
-const getPlainText = (html: string) => {
+export const getPlainText = (html: string) => {
     return html
         .replace(/<[^>]*>/g, "")
         .replace(/&nbsp;|&#160;/g, " ")
