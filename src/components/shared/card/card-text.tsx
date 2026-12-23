@@ -1,7 +1,8 @@
 import Link  from 'next/link';
 import CategoryTag from '../category-tag';
 
-import { CalendarClock, Clock } from 'lucide-react';
+import { CalendarClock} from 'lucide-react';
+import { TfiTimer } from "react-icons/tfi";
 
 import { calculateReadTime, formatShortDate } from '@/lib/utils';
 
@@ -43,7 +44,7 @@ export default function CardText({data} : cardItemProps) {
                                 {formatShortDate(data.publishedDate)}
                             </span>
                             <span className="flex gap-1 items-center">
-                                <Clock size={16}/>
+                                <TfiTimer size={14}/>
                                 {calculateReadTime(data.content)} min read
                             </span>
                         </div>

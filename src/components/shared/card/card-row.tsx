@@ -2,7 +2,7 @@ import Link  from 'next/link';
 import Image from 'next/image';
 import CategoryTag from '../category-tag';
 
-import { Clock } from 'lucide-react';
+import { TfiTimer } from "react-icons/tfi";
 
 import { calculateReadTime, formatShortDate } from '@/lib/utils';
 
@@ -54,8 +54,8 @@ export default function CardRow({data, type} : cardItemProps) {
                             <span>
                                 {formatShortDate(data.publishedDate)}
                             </span>
-                           <span className="flex items-center gap-0.5">
-                                <Clock size={16}/>
+                           <span className="flex items-center gap-1">
+                                <TfiTimer size={14}/>
                                 <span>
                                     {calculateReadTime(data.content)} min read
                                 </span>
