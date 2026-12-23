@@ -8,6 +8,8 @@ interface Category {
     description: string;
     icon: LucideIcon;
     imageURL: string;
+    createdAt: Date;
+    updatedAt: Date;
     blogs: number;
     views: number;
     shares: number;
@@ -25,6 +27,8 @@ const categories: Category[] = [
         description: 'Exciting and latest articles by author from various fields.',
         icon: Award,
         imageURL: "/images/featured-category.png",
+        createdAt: new Date("2026-01-12"),
+        updatedAt: new Date("2026-01-28"),
         blogs: 650,
         views: 1256000,
         shares: 4509802,
@@ -40,6 +44,8 @@ const categories: Category[] = [
         description: 'Latest news and article on science and technology. It covers latest technologies, innovations and trends in science and technology sector around the world.',
         icon: Atom,
         imageURL: "/images/science-and-technology-category.png",
+        createdAt: new Date("2026-02-03"),
+        updatedAt: new Date("2026-03-12"),
         blogs: 2307,
         views: 656000,
         shares: 49802,
@@ -55,6 +61,8 @@ const categories: Category[] = [
         description: 'Interesting and amazing facts on different topics. It covers undiscoverd facts to readers to entertain and provide general knowledge.',
         icon: Lightbulb,
         imageURL: "/images/amazing-facts-category.png",
+        createdAt: new Date("2026-02-16"),
+        updatedAt: new Date("2026-02-28"),
         blogs: 3200,
         views: 1202000,
         shares: 159802,
@@ -70,6 +78,8 @@ const categories: Category[] = [
         description: 'Discover the rich history and culture of different countires and civilizations. Get ready to unfold amazing history and cultures around the globe.',
         icon: History,
         imageURL: "/images/history-and-culture-category.png",
+        createdAt: new Date("2026-03-15"),
+        updatedAt: new Date("2026-04-12"),
         blogs: 560,
         views: 256100,
         shares: 9802,
@@ -85,6 +95,8 @@ const categories: Category[] = [
         description: 'Explore the world through travel and tourism articles. The articles will provide guides and tips for exploring beautiful places around the world.',
         icon: Plane,
         imageURL: "/images/travel-and-tourism-category.png",
+        createdAt: new Date("2026-04-20"),
+        updatedAt: new Date("2026-05-05"),
         blogs: 1230,
         views: 5256000,
         shares: 59802,
@@ -100,6 +112,8 @@ const categories: Category[] = [
         description: 'Discover specialized tailored content in this section. It covers articles from varous topics.',
         icon: Crown,
         imageURL: "/images/exclusive-category.png",
+        createdAt: new Date("2026-06-07"),
+        updatedAt: new Date("2026-07-18"),
         blogs: 380,
         views: 1206000,
         shares: 150980,
