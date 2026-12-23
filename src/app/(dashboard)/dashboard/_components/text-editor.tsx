@@ -37,6 +37,7 @@ type TextEditorProps = {
 };
 
 export function TextEditor({value, onChange, disabled = false,}: TextEditorProps) {
+
     const editor = useEditor({
         immediatelyRender: false,
         editable: !disabled,
@@ -56,9 +57,10 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
                 types: ["heading", "paragraph"],
             }),
         ],
-        content: value || "<p></p>",
+        content: value || "",
         onUpdate: ({ editor }) => {
             const plainText = editor.getText().trim();
+            
             onChange(plainText.length === 0 ? "" : editor.getHTML());
         },
         editorProps: {
@@ -79,10 +81,11 @@ export function TextEditor({value, onChange, disabled = false,}: TextEditorProps
 
         if (currentContent !== value) {
             editor.commands.setContent(
-                value || "<p></p>",
+                value || "",
                 { emitUpdate: false }
             );
         }
+
     }, [editor, value]);
 
     React.useEffect(() => {

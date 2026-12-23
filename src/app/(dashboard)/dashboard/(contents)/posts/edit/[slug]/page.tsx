@@ -37,7 +37,7 @@ export default function EditPost() {
                                         </div>
                                     </div>
                                     <div className="create-post-form">
-                                        <EditPostForm/>
+                                        <EditPostForm blog={currentBlog}/>
                                     </div>
                                 </div>   
                             </div>

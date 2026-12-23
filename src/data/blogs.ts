@@ -37,7 +37,7 @@ const blogs: Blog[] = [
         An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
         that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
         It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
-        animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
+        animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution. `,
         category: 'featured',
         imageURL: '/images/featured.jpg',
         publishedDate: new Date("2025-06-21"),
@@ -130,14 +130,7 @@ const blogs: Blog[] = [
         id: 5,
         title: 'hospitality in luxuty-hotels',
         slug: 'hospitality-in-luxury-hotels',
-        content: `An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
-        that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
-        It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
-        animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.
-        An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea
-        that we occupy a special place in the cosmos, cared for and anticipated by an intelligence beyond ours. The compulsion takes various forms. 
-        It includesthe denial of our biological design, and of cosmological design. It includes the moral and legal equation of nonhumans 
-        animals with humans, and more. It paints an ugly, yet somehow powerfully seductive, materialist picture of men and women as unexceptional accidents of evolution.`,
+        content: `<p>An obsessive compulsion can be traced through our culture: to run down human beings, talk us down from the traditional idea.</p>`,
         category: 'travel and tourism',
         imageURL: '/images/blog4.jpg',
         publishedDate: new Date("2025-07-29"),
